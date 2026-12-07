@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Construcciones V: Arquitectura en Tierra - Guía de Estudio | UCACUE</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Merriweather -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Merriweather', 'serif'],
+          },
+          colors: {
+            earth: {
+              50: '#fbf8f6',
+              100: '#f5efe9',
+              200: '#e8dcd1',
+              300: '#d6c1ae',
+              400: '#c09e82',
+              500: '#ad805f',
+              600: '#9c6b4c',
+              700: '#82563e',
+              800: '#6b4736',
+              900: '#583c2f',
+              950: '#301e17',
+            },
+            terracotta: {
+              50: '#fdf4f1',
+              100: '#fbe6df',
+              200: '#f6d0c3',
+              300: '#efaf99',
+              400: '#e58363',
+              500: '#da613a',
+              600: '#c64b26',
+              700: '#a53b1c',
+              800: '#88341c',
+              900: '#712f1d',
+            },
+            ochre: {
+              50: '#fcf9ee',
+              100: '#f7efd2',
+              200: '#eedca4',
+              300: '#e3c36d',
+              400: '#d9aa41',
+              500: '#cc9028',
+              600: '#b1711f',
+              700: '#8f541c',
+              800: '#76431d',
+              900: '#62381c',
+            },
+            slatecustom: {
+              800: '#272c33',
+              900: '#1c2026',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: #fbf8f6;
+      color: #272c33;
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tab-active {
+      background-color: #a53b1c;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(165, 59, 28, 0.25);
+    }
+    .tab-inactive {
+      background-color: #f5efe9;
+      color: #583c2f;
+    }
+    .tab-inactive:hover {
+      background-color: #e8dcd1;
+    }
+    .card-shadow {
+      box-shadow: 0 4px 20px -2px rgba(88, 60, 47, 0.08);
+    }
+    /* Sliders táctiles optimizados para celular (iOS/Android) */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      outline: none;
+    }
+    #rolloSlider {
+      background: #d6c1ae;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #da613a;
+      border: 3px solid #ffffff;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #da613a;
+      border: 3px solid #ffffff;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+    /* Contenedores de tabla con indicador visual en móvil */
+    .table-scroll-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 0.75rem;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f5efe9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c09e82;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9c6b4c;
+    }
+    .highlight-search {
+      background-color: #fef08a;
+      color: #1c2026;
+      padding: 0 2px;
+      border-radius: 2px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta-200 selection:text-earth-950">
+
+  <!-- HEADER INSTITUCIONAL (MOBILE-FIRST & TÁCTIL) -->
+  <header class="bg-gradient-to-r from-earth-950 via-earth-900 to-terracotta-900 text-white border-b-4 border-ochre-500 sticky top-0 z-40 shadow-lg">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px] sm:text-xs uppercase tracking-wider text-ochre-300 font-semibold">
+            <span>Universidad Católica de Cuenca</span>
+            <span>•</span>
+            <span>7mo Ciclo "B"</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-white mt-0.5 flex items-center gap-2 leading-tight">
+            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-terracotta-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+            <span>Construcciones V: Arquitectura en Tierra</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-earth-200 mt-0.5">Docente: <span class="font-medium text-white">Vanessa Guillén Mena</span></p>
+        </div>
+
+        <!-- BUSCADOR RÁPIDO DE CONCEPTOS -->
+        <div class="relative w-full md:w-80">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <svg class="h-4 w-4 text-earth-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+          <input type="text" id="globalSearchInput" placeholder="Buscar tema, cifra, norma, ensayo..." 
+            class="w-full min-h-[44px] pl-9 pr-10 py-2 bg-earth-800/90 border border-earth-600 rounded-xl text-sm text-white placeholder-earth-300 focus:outline-none focus:ring-2 focus:ring-ochre-400 focus:border-transparent transition">
+          <button id="clearSearchBtn" class="hidden absolute inset-y-0 right-0 px-3 flex items-center text-earth-300 hover:text-white min-w-[44px] justify-center" title="Limpiar búsqueda">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- NAVEGACIÓN PRINCIPAL EN 4 PESTAÑAS TÁCTILES (>= 44px alto, apilables/grid 2x2 en móvil) -->
+      <nav class="mt-3 sm:mt-4 grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-2" aria-label="Secciones de la guía">
+        <button onclick="switchTab('sec1')" id="btn-sec1" class="tab-active min-h-[46px] flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-xs sm:text-sm font-bold transition-all duration-200">
+          <span class="flex items-center gap-2">
+            <span class="bg-white/20 px-2 py-0.5 rounded-md text-xs shrink-0">1</span>
+            <span>Examen Interciclo Resuelto</span>
+          </span>
+          <span class="text-[11px] bg-black/25 px-2 py-0.5 rounded-full shrink-0 ml-1">7 Preg.</span>
+        </button>
+
+        <button onclick="switchTab('sec2')" id="btn-sec2" class="tab-inactive min-h-[46px] flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-xs sm:text-sm font-bold transition-all duration-200">
+          <span class="flex items-center gap-2">
+            <span class="bg-earth-300/60 text-earth-900 px-2 py-0.5 rounded-md text-xs shrink-0">2</span>
+            <span>PDF 1: Historia y Ventajas</span>
+          </span>
+          <span class="text-[11px] bg-earth-200 text-earth-800 px-2 py-0.5 rounded-full shrink-0 ml-1">+Test 8</span>
+        </button>
+
+        <button onclick="switchTab('sec3')" id="btn-sec3" class="tab-inactive min-h-[46px] flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-xs sm:text-sm font-bold transition-all duration-200">
+          <span class="flex items-center gap-2">
+            <span class="bg-earth-300/60 text-earth-900 px-2 py-0.5 rounded-md text-xs shrink-0">3</span>
+            <span>PDF 2: Propiedades y Ensayos</span>
+          </span>
+          <span class="text-[11px] bg-earth-200 text-earth-800 px-2 py-0.5 rounded-full shrink-0 ml-1">+Test 10</span>
+        </button>
+
+        <button onclick="switchTab('sec4')" id="btn-sec4" class="tab-inactive min-h-[46px] flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-xs sm:text-sm font-bold transition-all duration-200">
+          <span class="flex items-center gap-2">
+            <span class="bg-earth-300/60 text-earth-900 px-2 py-0.5 rounded-md text-xs shrink-0">4</span>
+            <span>PDF 3: Preparación y Técnicas</span>
+          </span>
+          <span class="text-[11px] bg-earth-200 text-earth-800 px-2 py-0.5 rounded-full shrink-0 ml-1">+Test 10</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- BANNER DE RESULTADOS DE BÚSQUEDA -->
+  <div id="searchStatusBanner" class="hidden bg-ochre-100 border-b border-ochre-300 text-earth-900 px-3 sm:px-4 py-2.5 text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-terracotta-700">Filtro activo:</span>
+        <span id="searchSummaryText">Mostrando coincidencias en toda la guía...</span>
+      </div>
+      <button onclick="resetSearch()" class="min-h-[36px] text-xs font-semibold bg-earth-800 text-white px-3.5 py-1.5 rounded-lg hover:bg-earth-700 transition">Mostrar todo</button>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8">
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 1: EXAMEN INTERCICLO RESUELTO Y EXPLICADO                     -->
+    <!-- ===================================================================== -->
+    <section id="sec1" class="study-section space-y-6">
+      
+      <!-- Encabezado y Desglose de Calificación -->
+      <div class="bg-white rounded-2xl p-4 sm:p-6 card-shadow border border-earth-200">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-terracotta-100 text-terracotta-800 mb-2">EVALUACIÓN INTERCICLO • CONSTRUCCIONES V - 7MO B</span>
+            <h2 class="text-xl sm:text-3xl font-extrabold text-earth-950 font-serif">Examen Interciclo Resuelto y Justificado</h2>
+            <p class="text-earth-700 mt-1 text-sm sm:text-base">Revisión exhaustiva de las 7 preguntas oficiales, comparación con la hoja de respuestas marcada y sustento técnico directo de las diapositivas de clase.</p>
+          </div>
+          
+          <!-- Tarjeta de Calificación -->
+          <div class="bg-earth-50 border-2 border-earth-200 rounded-2xl p-4 flex items-center justify-around sm:justify-start gap-4 shrink-0">
+            <div class="text-center">
+              <div class="text-xs uppercase font-bold text-earth-600">Nota Obtenida</div>
+              <div class="text-3xl sm:text-4xl font-black text-terracotta-700">14<span class="text-lg text-earth-500">/20</span></div>
+              <div class="text-xs font-bold text-ochre-700 bg-ochre-100 px-2 py-0.5 rounded-full mt-1">Equiv. 7.0 / 10</div>
+            </div>
+            <div class="h-14 w-px bg-earth-200"></div>
+            <div class="text-xs space-y-1 text-earth-800">
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> <span>Aciertos: <strong>4 pts</strong> (P2, P3)</span></div>
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-red-500"></span> <span>Errores: <strong>16 pts</strong> (P1, P4, P5, P6, P7)</span></div>
+              <div class="text-[11px] text-earth-500 pt-0.5">*Desglose técnico de reactivos</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra de Herramientas de Estudio del Examen -->
+        <div class="mt-5 pt-4 border-t border-earth-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="toggleQuizMode()" id="quizModeBtn" class="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-earth-900 text-white hover:bg-earth-800 transition flex items-center justify-center gap-2 shadow-sm">
+              <svg class="w-4 h-4 text-ochre-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+              <span id="quizModeLabel">Activar Modo Autoevaluación</span>
+            </button>
+            <div class="grid grid-cols-3 gap-1.5 w-full sm:w-auto">
+              <button onclick="filterExamCards('all')" class="exam-filter-btn min-h-[42px] px-2.5 py-2 rounded-xl text-xs font-semibold bg-earth-200 text-earth-900 text-center">Todas (7)</button>
+              <button onclick="filterExamCards('error')" class="exam-filter-btn min-h-[42px] px-2.5 py-2 rounded-xl text-xs font-semibold bg-red-100 text-red-800 hover:bg-red-200 text-center">Errores (5)</button>
+              <button onclick="filterExamCards('acierto')" class="exam-filter-btn min-h-[42px] px-2.5 py-2 rounded-xl text-xs font-semibold bg-emerald-100 text-emerald-800 hover:bg-emerald-200 text-center">Aciertos (2)</button>
+            </div>
+          </div>
+          <div id="quizScoreBox" class="hidden text-xs sm:text-sm font-bold bg-ochre-100 text-earth-900 px-3.5 py-2.5 rounded-xl border border-ochre-300 text-center">
+            Puntaje Práctica: <span id="practiceScore">0</span> / 7 preguntas respondidas
+          </div>
+        </div>
+      </div>
+
+      <!-- LISTADO DE LAS 7 PREGUNTAS DEL EXAMEN -->
+      <div id="examQuestionsContainer" class="space-y-5">
+
+        <!-- PREGUNTA 1 -->
+        <article class="exam-card searchable-block bg-white rounded-2xl p-6 card-shadow border-l-8 border-red-500" data-status="error" data-q="1">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="bg-earth-900 text-white font-bold px-3 py-1 rounded-lg text-sm">Pregunta 1</span>
+              <span class="bg-earth-100 text-earth-800 font-semibold px-2.5 py-1 rounded-lg text-xs">Valor: 2 puntos</span>
+            </div>
+            <span class="status-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800">
+              <span>✕ Error en Examen (Marcada: a | Correcta: c)</span>
+            </span>
+          </div>
+
+          <h3 class="text-base sm:text-lg font-bold text-earth-950 mb-4">Enunciado: ¿Cuál es la estrategia más eficaz para mejorar la resistencia a compresión de la tierra utilizada en construcción?</h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+            <div class="option-item p-3.5 rounded-xl border-2 border-red-300 bg-red-50/70 text-sm flex items-start gap-2.5" data-correct="false" onclick="selectPracticeOption(this, 1, false)">
+              <span class="font-bold text-red-700">a.</span>
+              <div class="flex-1">
+                <span>Añadir únicamente fibras vegetales como paja en altas proporciones.</span>
+                <span class="marked-tag block text-xs font-bold text-red-700 mt-1">✗ Opción marcada en tu hoja de examen</span>
+              </div>
+            </div>
+
+            <div class="option-item p-3.5 rounded-xl border border-earth-200 bg-earth-50/50 text-sm flex items-start gap-2.5" data-correct="false" onclick="selectPracticeOption(this, 1, false)">
+              <span class="font-bold text-earth-700">b.</span>
+              <span>Incrementar exclusivamente el porcentaje de arcilla por encima del 40%.</span>
+            </div>
+
+            <div class="option-item correct-option p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-sm flex items-start gap-2.5" data-correct="true" onclick="selectPracticeOption(this, 1, true)">
+              <span class="font-bold text-emerald-800">c.</span>
+              <div class="flex-1">
+                <span class="font-semibold text-emerald-950">Combinar partículas de distintos tamaños para asegurar una distribución adecuada.</span>
+                <span class="correct-tag block text-xs font-bold text-emerald-700 mt-1">✓ Respuesta Correcta</span>
+              </div>
+            </div>
+
+            <div class="option-item p-3.5 rounded-xl border border-earth-200 bg-earth-50/50 text-sm flex items-start gap-2.5" data-correct="false" onclick="selectPracticeOption(this, 1, false)">
+              <span class="font-bold text-earth-700">d.</span>
+              <span>Aumentar la cantidad de agua hasta alcanzar el estado líquido de la mezcla.</span>
+            </div>
+          </div>
+
+          <div class="justification-box bg-earth-50 border border-earth-200 rounded-xl p-4 text-sm text-earth-800 space-y-1.5">
+            <div class="font-bold text-terracotta-800 flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              <span>Justificación Técnica (PDF 2 &amp; PDF 3 - Granulometría y Resistencia):</span>
+            </div>
+            <p>La <strong>resistencia a compresión (10 a 50 kg/cm² o 1 a 5 MPa; 30-50 kg/cm² según norma DIN 18954)</strong> depende directamente de lograr una <strong>curva granulométrica óptima y continua</strong> donde las partículas finas (arcilla y limo) rellenen los vacíos dejados por los áridos gruesos (arena y grava), maximizando la densidad y fricción interna.</p>
+            <p class="text-xs text-red-700"><strong>¿Por qué falló la opción 'a'?</strong> Según la Tabla 4.2 del PDF 3, añadir paja controla la retracción, pero <strong>reduce drásticamente la resistencia a compresión</strong> (de 2.2 N/mm² con 0% paja a 0.3 N/mm² con 8% paja).</p>
+          </div>
+        </article>
+
+        <!-- PREGUNTA 2 -->
+        <article class="exam-card searchable-block bg-white rounded-2xl p-6 card-shadow border-l-8 border-emerald-500" data-status="acierto" data-q="2">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="bg-earth-900 text-white font-bold px-3 py-1 rounded-lg text-sm">Pregunta 2</span>
+              <span class="bg-earth-100 text-earth-800 font-semibold px-2.5 py-1 rounded-lg text-xs">Valor: 2 puntos</span>
+            </div>
+            <span class="status-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+              <span>✓ Acierto en Examen (+2 pts | Marcadas: c y d)</span>
+            </span>
+          </div>
+
+          <h3 class="text-base sm:text-lg font-bold text-earth-950 mb-4">Enunciado: Seleccione DOS (2) afirmaciones correctas sobre las propiedades y limitaciones de la tierra como material de construcción:</h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+            <div class="option-item p-3.5 rounded-xl border border-earth-200 bg-earth-50/50 text-sm flex items-start gap-2.5" data-correct="false" onclick="selectPracticeOption(this, 2, false)">
+              <span class="font-bold text-earth-700">a.</span>
+              <span>Presenta una composición química homogénea y estandarizada en cualquier yacimiento del planeta.</span>
+            </div>
+
+            <div class="option-item p-3.5 rounded-xl border border-earth-200 bg-earth-50/50 text-sm flex items-start gap-2.5" data-correct="false" onclick="selectPracticeOption(this, 2, false)">
+              <span class="font-bold text-earth-700">b.</span>
+              <span>Posee una elevada resistencia a esfuerzos de tracción y flexión, permitiendo construir vigas sin refuerzo.</span>
+            </div>
+
+            <div class="option-item correct-option p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-sm flex items-start gap-2.5" data-correct="true" onclick="selectPracticeOption(this, 2, true)">
+              <span class="font-bold text-emerald-800">c.</span>
+              <div class="flex-1">
+                <span class="font-semibold text-emerald-950">Permite regular las condiciones higrotérmicas interiores al absorber y liberar humedad ambiental.</span>
+                <span class="correct-tag block text-xs font-bold text-emerald-700 mt-1">✓ Correcta y Acertada en Examen</span>
+              </div>
+            </div>
+
+            <div class="option-item correct-option p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-sm flex items-start gap-2.5" data-correct="true" onclick="selectPracticeOption(this, 2, true)">
+              <span class="font-bold text-emerald-800">d.</span>
+              <div class="flex-1">
+                <span class="font-semibold text-emerald-950">Sus propiedades físicas y mecánicas varían según su procedencia y composición, por lo que requiere caracterización previa.</span>
+                <span class="correct-tag block text-xs font-bold text-emerald-700 mt-1">✓ Correcta y Acertada en Examen</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="justification-box bg-earth-50 border border-earth-200 rounded-xl p-4 text-sm text-earth-800">
+            <div class="font-bold text-terracotta-800 mb-1">Justificación Técnica (PDF 1 - Ventajas &amp; PDF 2 - Factores de Propiedades):</div>
+            <p><strong>Opción c:</strong> La tierra cruda posee un comportamiento higrotérmico excepcional (equilibra la humedad relativa interior entre 45-60% y aporta gran inercia térmica). <strong>Opción d:</strong> Al ser un material natural no industrializado, sus propiedades dependen de su origen geológico, granulometría, mineralogía de la arcilla y contenido de humedad, exigiendo ensayos previos antes de construir.</p>
+          </div>
+        </article>
+
+        <!-- PREGUNTA 3 -->
+        <article class="exam-card searchable-block bg-white rounded-2xl p-6 card-shadow border-l-8 border-emerald-500" data-status="acierto" data-q="3">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="bg-earth-900 text-white font-bold px-3 py-1 rounded-lg text-sm">Pregunta 3</span>
+              <span class="bg-earth-100 text-earth-800 font-semibold px-2.5 py-1 rounded-lg text-xs">Valor: 2 puntos</span>
+            </div>
+            <span class="status-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+              <span>✓ Acierto en Examen (+2 pts | Marcada: d)</span>
+            </span>
+          </div>
+
+          <h3 class="text-base sm:text-lg font-bold text-earth-950 mb-4">Enunciado: ¿En qué estado de consistencia o humedad debe encontrarse la mezcla de tierra para la construcción de un muro de bahareque (quincha)?</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+            <div class="option-item p-3.5 rounded-xl border border-earth-200 bg-earth-50/50 text-sm flex items-center gap-2" data-correct="false" onclick="selectPracticeOption(this, 3, false)">
+              <span class="font-bold text-earth-700">a.</span> <span>Seco (Sólido)</span>
+            </div>
+            <div class="option-item p-3.5 rounded-xl border border-earth-200 bg-earth-50/50 text-sm flex items-center gap-2" data-correct="false" onclick="selectPracticeOption(this, 3, false)">
+              <span class="font-bold text-earth-700">b.</span> <span>Húmedo</span>
+            </div>
+            <div class="option-item p-3.5 rounded-xl border border-earth-200 bg-earth-50/50 text-sm flex items-center gap-2" data-correct="false" onclick="selectPracticeOption(this, 3, false)">
+              <span class="font-bold text-earth-700">c.</span> <span>Líquido</span>
+            </div>
+            <div class="option-item correct-option p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-sm flex items-start gap-2" data-correct="true" onclick="selectPracticeOption(this, 3, true)">
+              <span class="font-bold text-emerald-800">d.</span>
+              <div>
+                <span class="font-semibold text-emerald-950">Plástico</span>
+                <span class="correct-tag block text-xs font-bold text-emerald-700 mt-0.5">✓ Correcta y Acertada</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="justification-box bg-earth-50 border border-earth-200 rounded-xl p-4 text-sm text-earth-800">
+            <div class="font-bold text-terracotta-800 mb-1">Justificación Técnica (PDF 3 - Estados de Humedad y Rueda de Técnicas):</div>
+            <p>El barro para <strong>bahareque o quincha</strong> (Técnica 10: <em>Dar forma</em>, barro lanzado o embarrado sobre entramado de madera/caña) y los morteros de asiento requieren estado <strong>Plástico</strong> (aprox. 20-30% de agua), permitiendo deformarse sin agrietarse y adherirse firmemente al entramado sin escurrirse.</p>
+          </div>
+        </article>
+
+        <!-- PREGUNTA 4 -->
+        <article class="exam-card searchable-block bg-white rounded-2xl p-6 card-shadow border-l-8 border-red-500" data-status="error" data-q="4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="bg-earth-900 text-white font-bold px-3 py-1 rounded-lg text-sm">Pregunta 4</span>
+              <span class="bg-earth-100 text-earth-800 font-semibold px-2.5 py-1 rounded-lg text-xs">Valor: 2 puntos</span>
+            </div>
+            <span class="status-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800">
+              <span>✕ Error en Examen (Marcada: b | Correcta: c)</span>
+            </span>
+          </div>
+
+          <h3 class="text-base sm:text-lg font-bold text-earth-950 mb-4">Enunciado: En el ensayo de campo del rollo (cordón de 200 mm de longitud y 25 mm de diámetro deslizado sobre el borde de una mesa), se obtienen tres muestras con las siguientes longitudes de ruptura: Muestra A = 50 mm, Muestra B = 100 mm, Muestra C = 145 mm. ¿Cuál es la interpretación correcta?</h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+            <div class="option-item p-3.5 rounded-xl border border-earth-200 bg-earth-50/50 text-sm flex items-start gap-2.5" data-correct="false" onclick="selectPracticeOption(this, 4, false)">
+              <span class="font-bold text-earth-700">a.</span>
+              <span>La muestra A es la óptima porque al romperse rápido demuestra alta resistencia al corte.</span>
+            </div>
+
+            <div class="option-item p-3.5 rounded-xl border-2 border-red-300 bg-red-50/70 text-sm flex items-start gap-2.5" data-correct="false" onclick="selectPracticeOption(this, 4, false)">
+              <span class="font-bold text-red-700">b.</span>
+              <div class="flex-1">
+                <span>La muestra C es la más adecuada porque su mayor longitud indica un equilibrio perfecto de arenas.</span>
+                <span class="marked-tag block text-xs font-bold text-red-700 mt-1">✗ Opción marcada en tu hoja de examen</span>
+              </div>
+            </div>
+
+            <div class="option-item correct-option p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-sm flex items-start gap-2.5" data-correct="true" onclick="selectPracticeOption(this, 4, true)">
+              <span class="font-bold text-emerald-800">c.</span>
+              <div class="flex-1">
+                <span class="font-semibold text-emerald-950">La muestra B presenta una plasticidad adecuada porque evita situaciones extremas (se encuentra en el rango ideal de 80 a 120 mm).</span>
+                <span class="correct-tag block text-xs font-bold text-emerald-700 mt-1">✓ Respuesta Correcta</span>
+              </div>
+            </div>
+
+            <div class="option-item p-3.5 rounded-xl border border-earth-200 bg-earth-50/50 text-sm flex items-start gap-2.5" data-correct="false" onclick="selectPracticeOption(this, 4, false)">
+              <span class="font-bold text-earth-700">d.</span>
+              <span>Ninguna muestra es utilizable porque todas deben superar los 180 mm sin fracturarse.</span>
+            </div>
+          </div>
+
+          <div class="justification-box bg-earth-50 border border-earth-200 rounded-xl p-4 text-sm text-earth-800">
+            <div class="font-bold text-terracotta-800 mb-1">Justificación Técnica (PDF 2 - Ensayos de Campo: Ensayo del Rollo):</div>
+            <ul class="list-disc list-inside space-y-1">
+              <li><strong>Muestra A (50 mm &lt; 80 mm):</strong> Ruptura temprana → tierra demasiado arenosa / baja cohesión / poca arcilla.</li>
+              <li><strong>Muestra B (100 mm ∈ [80 - 120 mm]):</strong> <strong>Zona ideal</strong> → plasticidad y cohesión óptimas para construir.</li>
+              <li><strong>Muestra C (145 mm &gt; 120 mm):</strong> Ruptura tardía → exceso de arcilla (causará fisuras severas por retracción al secar).</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- PREGUNTA 5 -->
+        <article class="exam-card searchable-block bg-white rounded-2xl p-6 card-shadow border-l-8 border-red-500" data-status="error" data-q="5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="bg-earth-900 text-white font-bold px-3 py-1 rounded-lg text-sm">Pregunta 5</span>
+              <span class="bg-earth-100 text-earth-800 font-semibold px-2.5 py-1 rounded-lg text-xs">Valor: 2 puntos</span>
+            </div>
+            <span class="status-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800">
+              <span>✕ Error en Examen (Marcada: c | Correcta: a)</span>
+            </span>
+          </div>
+
+          <h3 class="text-base sm:text-lg font-bold text-earth-950 mb-4">Enunciado: ¿Cuál de las siguientes proporciones granulométricas se encuentra FUERA de los rangos orientativos recomendados para la tierra de construcción?</h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+            <div class="option-item correct-option p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-sm flex items-start gap-2.5" data-correct="true" onclick="selectPracticeOption(this, 5, true)">
+              <span class="font-bold text-emerald-800">a.</span>
+              <div class="flex-1">
+                <span class="font-semibold text-emerald-950">Arcilla = 45%, Limos = 10%, Arena = 40%, Grava = 5%</span>
+                <span class="correct-tag block text-xs font-bold text-emerald-700 mt-1">✓ Respuesta Correcta (Fuera de rango)</span>
+              </div>
+            </div>
+
+            <div class="option-item p-3.5 rounded-xl border border-earth-200 bg-earth-50/50 text-sm flex items-start gap-2.5" data-correct="false" onclick="selectPracticeOption(this, 5, false)">
+              <span class="font-bold text-earth-700">b.</span>
+              <span>Arcilla = 18%, Limos = 22%, Arena = 50%, Grava = 10%</span>
+            </div>
+
+            <div class="option-item p-3.5 rounded-xl border-2 border-red-300 bg-red-50/70 text-sm flex items-start gap-2.5" data-correct="false" onclick="selectPracticeOption(this, 5, false)">
+              <span class="font-bold text-red-700">c.</span>
+              <div class="flex-1">
+                <span>Arcilla = 15%, Limos = 25%, Arena = 55%, Grava = 5%</span>
+                <span class="marked-tag block text-xs font-bold text-red-700 mt-1">✗ Opción marcada en examen (Esta sí cumple los rangos)</span>
+              </div>
+            </div>
+
+            <div class="option-item p-3.5 rounded-xl border border-earth-200 bg-earth-50/50 text-sm flex items-start gap-2.5" data-correct="false" onclick="selectPracticeOption(this, 5, false)">
+              <span class="font-bold text-earth-700">d.</span>
+              <span>Arcilla = 20%, Limos = 30%, Arena = 45%, Grava = 5%</span>
+            </div>
+          </div>
+
+          <div class="justification-box bg-earth-50 border border-earth-200 rounded-xl p-4 text-sm text-earth-800">
+            <div class="font-bold text-terracotta-800 mb-1">Justificación Técnica (PDF 2 - Proporciones Ideales del Suelo):</div>
+            <p>Los rangos orientativos ideales son: <strong>Grava: 0–15% | Arena: 40–65% | Limos: 18–35% | Arcilla: 15–20%</strong>. En la opción <strong>a</strong>, la arcilla está excesivamente alta (45% frente al máximo de 20%) y los limos están por debajo del mínimo (10% frente a 18%), generando altísima retracción y agrietamiento.</p>
+          </div>
+        </article>
+
+        <!-- PREGUNTA 6 -->
+        <article class="exam-card searchable-block bg-white rounded-2xl p-4 sm:p-6 card-shadow border-l-8 border-red-500" data-status="error" data-q="6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="bg-earth-900 text-white font-bold px-3 py-1 rounded-lg text-sm">Pregunta 6</span>
+              <span class="bg-earth-100 text-earth-800 font-semibold px-2.5 py-1 rounded-lg text-xs">Valor: 4 puntos (1 pt c/u)</span>
+            </div>
+            <span class="status-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800">
+              <span>✕ Error en Examen (2 confundidas, 2 en blanco)</span>
+            </span>
+          </div>
+
+          <h3 class="text-base sm:text-lg font-bold text-earth-950 mb-3">Enunciado: Identifique el sistema constructivo en tierra que corresponde a cada definición técnica:</h3>
+          <p class="text-[11px] text-earth-500 sm:hidden mb-2">← Desliza la tabla horizontalmente →</p>
+
+          <div class="table-scroll-wrapper border border-earth-200">
+            <table class="w-full min-w-[540px] text-xs sm:text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-earth-900 text-white">
+                  <th class="p-3">Literal y Descripción Técnica</th>
+                  <th class="p-3">Respuesta en tu Examen</th>
+                  <th class="p-3 bg-emerald-800">Respuesta Correcta Oficial</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-earth-200">
+                <tr class="bg-red-50/40">
+                  <td class="p-3"><strong>a.</strong> Bloques moldeados en estado plástico y secados naturalmente al aire libre, unidos luego con mortero de barro.</td>
+                  <td class="p-3 text-red-700 font-semibold">✗ "Bahareque" (Incorrecto)</td>
+                  <td class="p-3 bg-emerald-50 text-emerald-900 font-bold">✓ Adobe (Técnica 8: Modular)</td>
+                </tr>
+                <tr class="bg-red-50/40">
+                  <td class="p-3"><strong>b.</strong> Bloques fabricados mediante presión de tierra húmeda en moldes utilizando una prensa manual o mecánica.</td>
+                  <td class="p-3 text-red-700 font-semibold">✗ "Bloques de adobes" (Incorrecto)</td>
+                  <td class="p-3 bg-emerald-50 text-emerald-900 font-bold">✓ Bloque de Tierra Comprimida / BTC (Técnica 5: Compactar)</td>
+                </tr>
+                <tr class="bg-red-50/40">
+                  <td class="p-3"><strong>c.</strong> Compactar tierra ligeramente húmeda en capas sucesivas dentro de un encofrado rígido mediante pisón.</td>
+                  <td class="p-3 text-red-700 font-semibold">✗ En blanco (Sin responder)</td>
+                  <td class="p-3 bg-emerald-50 text-emerald-900 font-bold">✓ Tapial / Tapia (Técnica 5: Compactar)</td>
+                </tr>
+                <tr class="bg-red-50/40">
+                  <td class="p-3"><strong>d.</strong> Sacos continuos o individuales rellenos de tierra apisonada dispuestos en hiladas con alambre de púas entre capas.</td>
+                  <td class="p-3 text-red-700 font-semibold">✗ En blanco (Sin responder)</td>
+                  <td class="p-3 bg-emerald-50 text-emerald-900 font-bold">✓ Superadobe / Tierra ensacada / Cal-Earth (Técnica 3: Llenar)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- PREGUNTA 7 -->
+        <article class="exam-card searchable-block bg-white rounded-2xl p-6 card-shadow border-l-8 border-red-500" data-status="error" data-q="7">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="bg-earth-900 text-white font-bold px-3 py-1 rounded-lg text-sm">Pregunta 7</span>
+              <span class="bg-earth-100 text-earth-800 font-semibold px-2.5 py-1 rounded-lg text-xs">Valor: 6 puntos (2 pts c/u)</span>
+            </div>
+            <span class="status-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800">
+              <span>✕ Error en Examen (3 invertidas)</span>
+            </span>
+          </div>
+
+          <h3 class="text-base sm:text-lg font-bold text-earth-950 mb-4">Enunciado: Indique si las siguientes afirmaciones son Verdaderas (V) o Falsas (F):</h3>
+
+          <div class="space-y-3">
+            <!-- 7a -->
+            <div class="p-4 rounded-xl border border-earth-200 bg-earth-50/60">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <p class="font-semibold text-earth-950 text-sm">a. La incorporación de fibras vegetales como la paja controla la retracción por secado y, además, mejora significativamente la resistencia a compresión del material.</p>
+                <div class="flex items-center gap-2 text-xs font-bold">
+                  <span class="px-2.5 py-1 rounded bg-red-100 text-red-800">Tu examen: V ✗</span>
+                  <span class="px-2.5 py-1 rounded bg-emerald-600 text-white">Correcta: FALSO ✓</span>
+                </div>
+              </div>
+              <p class="text-xs text-earth-700"><strong>Sustento (PDF 3 - Tabla 4.2):</strong> Aunque las fibras vegetales como la paja sí controlan las fisuras por retracción, <strong>reducen la densidad y disminuyen la resistencia a compresión</strong> (pasa de 2.2 N/mm² sin paja a 0.3 N/mm² con 8% de paja). Solo fibras muy finas como pelos animales pueden aumentar ligeramente la resistencia.</p>
+            </div>
+
+            <!-- 7b -->
+            <div class="p-4 rounded-xl border border-earth-200 bg-earth-50/60">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <p class="font-semibold text-earth-950 text-sm">b. La tierra utilizada en la fabricación de adobes posee una elevada energía incorporada debido a los procesos térmicos requeridos para su secado y endurecimiento.</p>
+                <div class="flex items-center gap-2 text-xs font-bold">
+                  <span class="px-2.5 py-1 rounded bg-red-100 text-red-800">Tu examen: V ✗</span>
+                  <span class="px-2.5 py-1 rounded bg-emerald-600 text-white">Correcta: FALSO ✓</span>
+                </div>
+              </div>
+              <p class="text-xs text-earth-700"><strong>Sustento (PDF 1 - Ventajas Ambientales):</strong> El adobe se seca de forma <strong>100% natural al sol y al aire libre</strong>, sin hornos de cocción ni reacciones químicas de curado. Por ello tiene una bajísima energía incorporada (74 kg CO₂/m³ frente a 301 kg CO₂/m³ del ladrillo cocido).</p>
+            </div>
+
+            <!-- 7c -->
+            <div class="p-4 rounded-xl border border-earth-200 bg-earth-50/60">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <p class="font-semibold text-earth-950 text-sm">c. Existe una técnica constructiva tradicional que consiste en elaborar bolas o panes de tierra moldeados a mano que se amontonan directamente en estado plástico sin utilizar mortero de junta.</p>
+                <div class="flex items-center gap-2 text-xs font-bold">
+                  <span class="px-2.5 py-1 rounded bg-red-100 text-red-800">Tu examen: F ✗</span>
+                  <span class="px-2.5 py-1 rounded bg-emerald-600 text-white">Correcta: VERDADERO ✓</span>
+                </div>
+              </div>
+              <p class="text-xs text-earth-700"><strong>Sustento (PDF 3 - Técnica 7: Amontonar):</strong> Corresponde exactamente a la Técnica 7 (<em>Amontonar / Bola de tierra</em>), considerada una variante pobre o rudimentaria del adobe donde las bolas de tierra plástica se apilan directamente una sobre otra fusionándose sin mortero intermedio.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 2: PDF 1 - ARQUITECTURA EN TIERRA (HISTORIA Y VENTAJAS)       -->
+    <!-- ===================================================================== -->
+    <section id="sec2" class="study-section hidden space-y-8">
+      
+      <!-- Banner Panorama Global -->
+      <div class="searchable-block bg-gradient-to-br from-earth-900 to-earth-950 text-white rounded-2xl p-6 sm:p-8 card-shadow">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-ochre-500 text-earth-950 mb-3">PDF 1 • HISTORIA, EVOLUCIÓN Y VENTAJAS</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold font-serif">Panorama Global de la Arquitectura en Tierra</h2>
+        <p class="text-earth-200 mt-2 text-sm sm:text-base max-w-3xl">La tierra cruda (mezcla natural de <strong>arcilla, limo y arena</strong> sin cocción) es uno de los materiales constructivos más universales y sostenibles de la humanidad.</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-4">
+            <div class="text-3xl font-black text-ochre-400">1 / 3</div>
+            <div class="text-sm font-bold mt-1">De la Población Mundial</div>
+            <p class="text-xs text-earth-200 mt-1">Aproximadamente un tercio de la humanidad vive actualmente en edificaciones construidas con tierra.</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-4">
+            <div class="text-3xl font-black text-terracotta-400">Tierra Cruda</div>
+            <div class="text-sm font-bold mt-1">Arcilla + Limo + Arena</div>
+            <p class="text-xs text-earth-200 mt-1">Material reversible y reciclable cuya cohesión proviene de la arcilla activada con agua, sin curado químico.</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-4">
+            <div class="text-3xl font-black text-emerald-400">UNESCO</div>
+            <div class="text-sm font-bold mt-1">Patrimonio Mundial</div>
+            <p class="text-xs text-earth-200 mt-1">En el mapa global (zonas naranjas de hábitat en tierra), los puntos blancos señalan sitios declarados Patrimonio de la Humanidad.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- HITOS HISTÓRICOS DETALLADOS -->
+      <div class="bg-white rounded-2xl p-6 card-shadow border border-earth-200">
+        <div class="mb-6">
+          <h3 class="text-xl sm:text-2xl font-extrabold text-earth-950 font-serif">Hitos Históricos de la Arquitectura en Tierra en el Mundo</h3>
+          <p class="text-sm text-earth-600 mt-1">Desde los asentamientos neolíticos hasta las grandes obras monumentales y urbanas de cada continente.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          
+          <div class="searchable-block p-4 rounded-xl bg-earth-50 border border-earth-200 hover:border-terracotta-400 transition">
+            <div class="flex items-center justify-between text-xs font-bold text-terracotta-700 mb-1">
+              <span>PALESTINA / CISJORDANIA</span>
+              <span class="bg-terracotta-100 px-2 py-0.5 rounded">Neolítico (6,000-10,000 años)</span>
+            </div>
+            <h4 class="font-bold text-earth-950 text-base">Jericó</h4>
+            <p class="text-xs text-earth-700 mt-1.5 leading-relaxed">Uno de los asentamientos humanos más antiguos del mundo construido con tierra. Demuestra los <strong>4 pilares históricos</strong> del material: <strong>Abundancia, Economía, Bioclimatismo y Armonía</strong> con el entorno.</p>
+          </div>
+
+          <div class="searchable-block p-4 rounded-xl bg-earth-50 border border-earth-200 hover:border-terracotta-400 transition">
+            <div class="flex items-center justify-between text-xs font-bold text-terracotta-700 mb-1">
+              <span>IRÁN</span>
+              <span class="bg-terracotta-100 px-2 py-0.5 rounded">500 a.C.</span>
+            </div>
+            <h4 class="font-bold text-earth-950 text-base">Ciudadela de Arg-é Bam</h4>
+            <p class="text-xs text-earth-700 mt-1.5 leading-relaxed">La estructura de adobe más grande del mundo en la Ruta de la Seda. Construida íntegramente mediante muros portantes de <strong>adobe y tapial</strong>.</p>
+          </div>
+
+          <div class="searchable-block p-4 rounded-xl bg-earth-50 border border-earth-200 hover:border-terracotta-400 transition">
+            <div class="flex items-center justify-between text-xs font-bold text-terracotta-700 mb-1">
+              <span>MÉXICO</span>
+              <span class="bg-terracotta-100 px-2 py-0.5 rounded">300 - 900 d.C.</span>
+            </div>
+            <h4 class="font-bold text-earth-950 text-base">Pirámide del Sol (Teotihuacán)</h4>
+            <p class="text-xs text-earth-700 mt-1.5 leading-relaxed">Núcleo monumental compuesto por aproximadamente <strong>2,000,000 de toneladas de tierra apisonada</strong> (y adobes), revestido exteriormente con piedra volcánica.</p>
+          </div>
+
+          <div class="searchable-block p-4 rounded-xl bg-earth-50 border border-earth-200 hover:border-terracotta-400 transition">
+            <div class="flex items-center justify-between text-xs font-bold text-terracotta-700 mb-1">
+              <span>CHINA</span>
+              <span class="bg-terracotta-100 px-2 py-0.5 rounded">Hace ~2,500 años</span>
+            </div>
+            <h4 class="font-bold text-earth-950 text-base">La Gran Muralla China</h4>
+            <p class="text-xs text-earth-700 mt-1.5 leading-relaxed"><strong>Fase 1 (Dinastías tempranas):</strong> construida mediante <em>tierra apisonada (tapial)</em> y capas de grava/ramas. <strong>Fase 2 (Dinastía Ming):</strong> revestida con <em>piedra y ladrillo cocido</em> para mayor durabilidad defensiva.</p>
+          </div>
+
+          <div class="searchable-block p-4 rounded-xl bg-earth-50 border border-earth-200 hover:border-terracotta-400 transition">
+            <div class="flex items-center justify-between text-xs font-bold text-terracotta-700 mb-1">
+              <span>CHINA</span>
+              <span class="bg-terracotta-100 px-2 py-0.5 rounded">Siglos XII - XX</span>
+            </div>
+            <h4 class="font-bold text-earth-950 text-base">Fujian Tulou</h4>
+            <p class="text-xs text-earth-700 mt-1.5 leading-relaxed">Edificios colectivos masivos (circulares o rectangulares) de <strong>tierra apisonada de 3 a 5 pisos</strong> de altura alrededor de un patio central. Ejemplifican la evolución técnica del material con basamentos de piedra y refuerzos internos de bambú/madera.</p>
+          </div>
+
+          <div class="searchable-block p-4 rounded-xl bg-earth-50 border border-earth-200 hover:border-terracotta-400 transition">
+            <div class="flex items-center justify-between text-xs font-bold text-terracotta-700 mb-1">
+              <span>EGIPTO</span>
+              <span class="bg-terracotta-100 px-2 py-0.5 rounded">&gt; 3,000 años</span>
+            </div>
+            <h4 class="font-bold text-earth-950 text-base">Templo Mortuorio de Ramsés II (Gourna / Ramesseum)</h4>
+            <p class="text-xs text-earth-700 mt-1.5 leading-relaxed">Sus almacenes abovedados de <strong>adobe</strong> conservan intactas sus bóvedas catenarias tras más de 3,000 años de antigüedad.</p>
+          </div>
+
+          <div class="searchable-block p-4 rounded-xl bg-earth-50 border border-earth-200 hover:border-terracotta-400 transition">
+            <div class="flex items-center justify-between text-xs font-bold text-terracotta-700 mb-1">
+              <span>IRÁN</span>
+              <span class="bg-terracotta-100 px-2 py-0.5 rounded">Arquitectura Desértica</span>
+            </div>
+            <h4 class="font-bold text-earth-950 text-base">Ciudad Histórica de Yazd</h4>
+            <p class="text-xs text-earth-700 mt-1.5 leading-relaxed">Obra maestra bioclimática en <strong>adobe</strong>: emplea <strong>cúpulas, bóvedas</strong> para cubrir grandes luces sin madera y <strong>torres de viento (badgirs)</strong> para ventilación pasiva en clima árido extremo.</p>
+          </div>
+
+          <div class="searchable-block p-4 rounded-xl bg-earth-50 border border-earth-200 hover:border-terracotta-400 transition">
+            <div class="flex items-center justify-between text-xs font-bold text-terracotta-700 mb-1">
+              <span>PERÚ</span>
+              <span class="bg-terracotta-100 px-2 py-0.5 rounded">Cultura Chimú</span>
+            </div>
+            <h4 class="font-bold text-earth-950 text-base">Chan Chan</h4>
+            <p class="text-xs text-earth-700 mt-1.5 leading-relaxed">La <strong>ciudad precolombina construida en adobe más grande de América</strong> (aprox. 20 km²), decorada con frisos en altorrelieve geométrico y zoomorfo.</p>
+          </div>
+
+          <div class="searchable-block p-4 rounded-xl bg-earth-50 border border-earth-200 hover:border-terracotta-400 transition">
+            <div class="flex items-center justify-between text-xs font-bold text-terracotta-700 mb-1">
+              <span>MALÍ (ÁFRICA)</span>
+              <span class="bg-terracotta-100 px-2 py-0.5 rounded">Siglo XIV</span>
+            </div>
+            <h4 class="font-bold text-earth-950 text-base">Mezquita de Djingareyber (Tombuctú)</h4>
+            <p class="text-xs text-earth-700 mt-1.5 leading-relaxed">Erigida bajo el reinado de <strong>Askia</strong> (y Mansa Musa) en tierra/banco con contrafuertes y maderas salientes (toron) para mantenimiento. Tiene cabida para <strong>2,000 personas</strong>.</p>
+          </div>
+
+          <div class="searchable-block p-4 rounded-xl bg-earth-50 border border-earth-200 hover:border-terracotta-400 transition">
+            <div class="flex items-center justify-between text-xs font-bold text-terracotta-700 mb-1">
+              <span>MARRUECOS</span>
+              <span class="bg-terracotta-100 px-2 py-0.5 rounded">Establecida en 1062</span>
+            </div>
+            <h4 class="font-bold text-earth-950 text-base">Marrakech ("La Ciudad Roja")</h4>
+            <p class="text-xs text-earth-700 mt-1.5 leading-relaxed">Ejemplo de <strong>horizontalidad</strong> urbana en tierra/tabiya. Mantiene normativa patrimonial estricta: altura <strong>máxima de 3 pisos</strong> y conservación obligatoria del <strong>color rojo-ocre</strong> de su tierra local.</p>
+          </div>
+
+          <div class="searchable-block p-4 rounded-xl bg-earth-50 border border-earth-200 hover:border-terracotta-400 transition">
+            <div class="flex items-center justify-between text-xs font-bold text-terracotta-700 mb-1">
+              <span>YEMEN</span>
+              <span class="bg-terracotta-100 px-2 py-0.5 rounded">Siglo XVI</span>
+            </div>
+            <h4 class="font-bold text-earth-950 text-base">Shibam ("La Manhattan del Desierto")</h4>
+            <p class="text-xs text-earth-700 mt-1.5 leading-relaxed">Contraste de <strong>verticalidad</strong>: considerados los <strong>primeros rascacielos de barro del mundo</strong>, alcanzando <strong>casi 30 metros de altura</strong> (7 a 8 pisos) en ladrillos de barro crudo.</p>
+          </div>
+
+          <div class="searchable-block p-4 rounded-xl bg-earth-50 border border-earth-200 hover:border-terracotta-400 transition">
+            <div class="flex items-center justify-between text-xs font-bold text-terracotta-700 mb-1">
+              <span>EUROPA</span>
+              <span class="bg-terracotta-100 px-2 py-0.5 rounded">Siglo VI a.C.</span>
+            </div>
+            <h4 class="font-bold text-earth-950 text-base">Entramados y Empalizadas Europeas</h4>
+            <p class="text-xs text-earth-700 mt-1.5 leading-relaxed">Construcciones con esqueletos de madera rellenos con trenzado vegetal y barro (<em>wattle and daub / torchis</em>), estructuralmente <strong>similares al bahareque andino</strong>.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- EVOLUCIÓN SIGLO XVIII AL PRESENTE -->
+      <div class="bg-white rounded-2xl p-6 card-shadow border border-earth-200">
+        <h3 class="text-xl sm:text-2xl font-extrabold text-earth-950 font-serif mb-4">Evolución Histórica: Del Siglo XVIII al Presente</h3>
+        
+        <div class="space-y-4 border-l-4 border-ochre-500 pl-5 ml-2">
+          <div class="searchable-block">
+            <span class="text-xs font-bold uppercase text-ochre-700">Siglo XVIII • Punto de Inflexión Neoclásico</span>
+            <h4 class="font-bold text-earth-950">Estigma Cultural y Académico</h4>
+            <p class="text-sm text-earth-700 mt-1">Con el Neoclasicismo y la Revolución Industrial se impone una clasificación jerárquica entre <strong>"materiales ricos/nobles"</strong> (piedra, mármol, ladrillo cocido, hierro) y <strong>"materiales pobres"</strong> (tierra cruda), generando un fuerte estigma social y el abandono de su enseñanza en las academias de arquitectura.</p>
+          </div>
+
+          <div class="searchable-block">
+            <span class="text-xs font-bold uppercase text-terracotta-700">1740 - 1830 • Pionero Moderno</span>
+            <h4 class="font-bold text-earth-950">François Cointeraux (n. 1740) — Padre de la Arquitectura Moderna en Tierra</h4>
+            <p class="text-sm text-earth-700 mt-1">Investigó y difundió científicamente el <strong>pisé de terre (tapial)</strong>. En <strong>1786</strong> construyó la <strong>1ra casa incombustible</strong>, obra <strong>premiada por la Academy of Picardy</strong>, demostrando la seguridad frente al fuego y proyectando tipologías urbanas y rurales de <strong>hasta 4 pisos</strong> de altura.</p>
+          </div>
+
+          <div class="searchable-block">
+            <span class="text-xs font-bold uppercase text-ochre-700">1942 - 1948 • Segunda Guerra Mundial y Posguerra</span>
+            <h4 class="font-bold text-earth-950">Le Corbusier</h4>
+            <p class="text-sm text-earth-700 mt-1">Ante la escasez de acero y cemento durante la WWII, propuso <strong><em>Les Constructions Murondins</em> (1942)</strong> (viviendas y escuelas con muros de tierra y cubiertas de madera/césped) y el proyecto urbanístico <strong><em>La Sainte-Baume</em> en Marsella (1948)</strong> empleando tapial.</p>
+          </div>
+
+          <div class="searchable-block">
+            <span class="text-xs font-bold uppercase text-terracotta-700">1948 - 1969 • Arquitectura Vernácula y Social</span>
+            <h4 class="font-bold text-earth-950">Hassan Fathy (Egipto)</h4>
+            <p class="text-sm text-earth-700 mt-1">Diseñó y construyó el poblado de <strong>Nueva Gourna (1948)</strong> rescatando las bóvedas nubias de adobe sin cimbra y la ventilación natural. Plasmó su filosofía en su célebre libro <strong><em>"Arquitectura para los pobres"</em> (1969)</strong>.</p>
+          </div>
+
+          <div class="searchable-block">
+            <span class="text-xs font-bold uppercase text-emerald-700">1970 - Presente • Renacimiento Tecnológico y Sostenible</span>
+            <h4 class="font-bold text-earth-950">De la Crisis Energética a la Impresión 3D</h4>
+            <p class="text-sm text-earth-700 mt-1">Impulsado por la <strong>crisis del petróleo de 1973</strong>, el movimiento <strong>ambientalista</strong>, la investigación en <strong>sismorresistencia tras grandes terremotos</strong>, la respuesta al <strong>déficit habitacional mediante autoconstrucción asistida</strong> y hoy mediante <strong>prefabricación e impresión 3D en tierra</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAS 5 VENTAJAS DE LA TIERRA + GRÁFICO CO2 -->
+      <div class="bg-white rounded-2xl p-6 card-shadow border border-earth-200">
+        <h3 class="text-xl sm:text-2xl font-extrabold text-earth-950 font-serif mb-2">Las 5 Ventajas Fundamentales de la Tierra</h3>
+        <p class="text-sm text-earth-600 mb-6">Análisis integral ambiental, higrotérmico, estructural, estético y patrimonial.</p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <!-- Ventaja 1 y Tabla CO2 -->
+          <div class="searchable-block bg-emerald-50/60 border border-emerald-200 rounded-2xl p-5">
+            <div class="flex items-center gap-2 text-emerald-900 font-extrabold text-lg mb-2">
+              <span class="bg-emerald-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm">1</span>
+              <span>Respeto al Medio Ambiente</span>
+            </div>
+            <p class="text-sm text-earth-800 mb-4"><strong>Ciclo de vida 100% circular:</strong> la arcilla actúa como aglutinante natural reversible sin curado químico, permitiendo reintegrar el material al suelo o reutilizarlo indefinidamente.</p>
+            
+            <div class="bg-white rounded-xl p-4 border border-emerald-200">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-earth-700 mb-3">Matriz de Emisiones de CO₂ por m³ de Material</h4>
+              <div class="space-y-3 text-xs">
+                <div>
+                  <div class="flex justify-between font-bold text-emerald-800 mb-1">
+                    <span>Tapial sin estabilizar</span>
+                    <span>9.7 kg CO₂/m³</span>
+                  </div>
+                  <div class="w-full bg-earth-100 rounded-full h-2.5">
+                    <div class="bg-emerald-600 h-2.5 rounded-full" style="width: 2.2%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-bold text-emerald-700 mb-1">
+                    <span>Adobe tradicional</span>
+                    <span>74.0 kg CO₂/m³</span>
+                  </div>
+                  <div class="w-full bg-earth-100 rounded-full h-2.5">
+                    <div class="bg-emerald-500 h-2.5 rounded-full" style="width: 16.2%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-bold text-ochre-800 mb-1">
+                    <span>Ladrillo macizo cocido</span>
+                    <span>301.0 kg CO₂/m³</span>
+                  </div>
+                  <div class="w-full bg-earth-100 rounded-full h-2.5">
+                    <div class="bg-ochre-500 h-2.5 rounded-full" style="width: 66.1%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-bold text-terracotta-700 mb-1">
+                    <span>Hormigón in situ</span>
+                    <span>320.0 kg CO₂/m³</span>
+                  </div>
+                  <div class="w-full bg-earth-100 rounded-full h-2.5">
+                    <div class="bg-terracotta-500 h-2.5 rounded-full" style="width: 70.3%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-bold text-red-800 mb-1">
+                    <span>Hormigón prefabricado</span>
+                    <span>455.0 kg CO₂/m³</span>
+                  </div>
+                  <div class="w-full bg-earth-100 rounded-full h-2.5">
+                    <div class="bg-red-600 h-2.5 rounded-full" style="width: 100%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ventajas 2, 3, 4 y 5 -->
+          <div class="space-y-4">
+            <div class="searchable-block bg-earth-50 border border-earth-200 rounded-xl p-4">
+              <div class="flex items-center gap-2 font-bold text-earth-950 text-base mb-1">
+                <span class="bg-terracotta-600 text-white w-6 h-6 rounded-md flex items-center justify-center text-xs">2</span>
+                <span>Usuario, Confort y Salud</span>
+              </div>
+              <p class="text-xs sm:text-sm text-earth-700">Excelente <strong>inercia térmica</strong> (amortigua oscilaciones térmicas día/noche), <strong>propiedades higrotérmicas</strong> (absorbe y libera humedad manteniendo confort), buen <strong>aislamiento acústico</strong> por masa y <strong>ambiente inocuo</strong> libre de compuestos orgánicos volátiles (COVs) o tóxicos.</p>
+            </div>
+
+            <div class="searchable-block bg-earth-50 border border-earth-200 rounded-xl p-4">
+              <div class="flex items-center gap-2 font-bold text-earth-950 text-base mb-1">
+                <span class="bg-terracotta-600 text-white w-6 h-6 rounded-md flex items-center justify-center text-xs">3</span>
+                <span>Aspectos Estructurales (Fortalezas y Limitaciones)</span>
+              </div>
+              <p class="text-xs sm:text-sm text-earth-700">Posee <strong>gran resistencia a compresión</strong> y <strong>alta resistencia al fuego</strong> (incombustible). Limitaciones: <strong>alta vulnerabilidad sísmica/estructural por poca resistencia a tracción</strong> (requiere refuerzos y diseño sismorresistente) y su <strong>ejecución no es rápida</strong> (tiempos de secado y curado).</p>
+            </div>
+
+            <div class="searchable-block bg-earth-50 border border-earth-200 rounded-xl p-4">
+              <div class="flex items-center gap-2 font-bold text-earth-950 text-base mb-1">
+                <span class="bg-terracotta-600 text-white w-6 h-6 rounded-md flex items-center justify-center text-xs">4</span>
+                <span>Aspecto Estético</span>
+              </div>
+              <p class="text-xs sm:text-sm text-earth-700">Permite texturas naturales únicas, plasticidad formal y <strong>acabados contemporáneos de alta calidad</strong> arquitectónica.</p>
+            </div>
+
+            <div class="searchable-block bg-earth-50 border border-earth-200 rounded-xl p-4">
+              <div class="flex items-center gap-2 font-bold text-earth-950 text-base mb-1">
+                <span class="bg-terracotta-600 text-white w-6 h-6 rounded-md flex items-center justify-center text-xs">5</span>
+                <span>Identidad Cultural y Patrimonial</span>
+              </div>
+              <p class="text-xs sm:text-sm text-earth-700">Clave en la <strong>conservación y restauración patrimonial</strong> (como el Centro Histórico de Cuenca) y en el desarrollo de <strong>arquitectura contemporánea contextual</strong> arraigada al lugar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CUESTIONARIO DE AUTOEVALUACIÓN - PDF 1 (8 PREGUNTAS) -->
+      <div id="quiz-container-pdf1" class="bg-gradient-to-br from-earth-900 via-earth-950 to-terracotta-950 text-white rounded-2xl p-4 sm:p-6 card-shadow border-2 border-ochre-500/60">
+        <!-- Renderizado dinámicamente por JS -->
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 3: PDF 2 - CARACTERÍSTICAS Y PROPIEDADES DE LA TIERRA         -->
+    <!-- ===================================================================== -->
+    <section id="sec3" class="study-section hidden space-y-8">
+      
+      <!-- ORIGEN Y HORIZONTES DEL SUELO -->
+      <div class="searchable-block bg-white rounded-2xl p-6 card-shadow border border-earth-200">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-ochre-100 text-ochre-800 mb-2">PDF 2 • GÉNESIS, COMPOSICIÓN Y CARACTERIZACIÓN</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-earth-950 font-serif">Origen y Horizontes del Suelo</h2>
+        <p class="text-sm text-earth-700 mt-1 mb-5">La tierra proviene de la desintegración de la <strong>roca madre</strong> mediante procesos de <strong>meteorización física</strong> (cambios de temperatura, hielo, abrasión), <strong>química</strong> (hidrólisis, oxidación, disolución) y <strong>biológica</strong> (raíces, microorganismos), formando la <strong>alterita</strong>, que tras procesos de <strong>erosión, transporte y sedimentación</strong> origina los perfiles de suelo:</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-xl p-4 bg-stone-800 text-white border-t-4 border-emerald-500">
+            <div class="flex justify-between items-center mb-1">
+              <span class="font-black text-lg text-emerald-400">Horizonte A</span>
+              <span class="text-xs bg-red-500/30 text-red-200 px-2 py-0.5 rounded font-bold">NO APTO</span>
+            </div>
+            <p class="text-xs text-stone-300 leading-relaxed">Capa superficial rica en <strong>materia orgánica, humus y raíces</strong>. Destinado exclusivamente a <strong>uso agrícola</strong>. La materia orgánica se pudre y pierde cohesión, por lo que debe retirarse (descapote).</p>
+          </div>
+
+          <div class="rounded-xl p-4 bg-terracotta-800 text-white border-t-4 border-ochre-400 shadow-md">
+            <div class="flex justify-between items-center mb-1">
+              <span class="font-black text-lg text-ochre-300">Horizonte B (Subsuelo)</span>
+              <span class="text-xs bg-emerald-500 text-white px-2 py-0.5 rounded font-bold">APTO CONSTRUCCIÓN</span>
+            </div>
+            <p class="text-xs text-terracotta-100 leading-relaxed">Horizonte <strong>iluvial</strong> (acumulación de arcillas, limos y óxidos de hierro arrastrados por iluviación). <strong>Libre de materia orgánica</strong>. Ideal para construir. <em>Nota: En zonas áridas/semiáridas sin vegetación puede usarse el suelo superficial limpiando raíces y piedras grandes.</em></p>
+          </div>
+
+          <div class="rounded-xl p-4 bg-stone-600 text-white border-t-4 border-stone-400">
+            <div class="flex justify-between items-center mb-1">
+              <span class="font-black text-lg text-stone-200">Horizonte C</span>
+              <span class="text-xs bg-stone-500 text-stone-100 px-2 py-0.5 rounded font-bold">TRANSICIÓN</span>
+            </div>
+            <p class="text-xs text-stone-200 leading-relaxed">Capa inferior constituida por <strong>material parental o roca madre fragmentada y poco alterada</strong>, con escasa fracción fina cohesiva.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARACTERÍSTICAS FUNDAMENTALES Y FASES DE ACTIVACIÓN -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="searchable-block bg-white rounded-2xl p-6 card-shadow border border-earth-200">
+          <h3 class="text-xl font-extrabold text-earth-950 font-serif mb-3">3 Características Fundamentales y Factores</h3>
+          <ul class="space-y-3 text-sm text-earth-800">
+            <li class="p-3 bg-earth-50 rounded-xl border border-earth-200">
+              <strong class="text-terracotta-800">1. Plasticidad:</strong> Capacidad del suelo arcilloso húmedo de deformarse bajo presión sin romperse ni agrietarse y mantener dicha forma al cesar el esfuerzo.
+            </li>
+            <li class="p-3 bg-earth-50 rounded-xl border border-earth-200">
+              <strong class="text-terracotta-800">2. Cohesión:</strong> Fuerza de atracción interna generada por las <strong>partículas laminares de arcilla + película de agua adsorbida</strong> que une todo el esqueleto granular.
+            </li>
+            <li class="p-3 bg-earth-50 rounded-xl border border-earth-200">
+              <strong class="text-terracotta-800">3. Compactación:</strong> Proceso mecánico que <strong>reordena las partículas, reduce el volumen de vacíos (porosidad) y aumenta la densidad</strong> y resistencia mecánica.
+            </li>
+          </ul>
+          <div class="mt-4 p-3 bg-ochre-50 border border-ochre-200 rounded-xl text-xs text-earth-800">
+            <strong>Factores que determinan las propiedades del suelo:</strong> Composición química/mineralógica, distribución granulométrica, tipo de mineralogía de la arcilla (caolinita, illita, montmorillonita), contenido de humedad y origen geológico.
+          </div>
+        </div>
+
+        <div class="searchable-block bg-white rounded-2xl p-6 card-shadow border border-earth-200">
+          <h3 class="text-xl font-extrabold text-earth-950 font-serif mb-3">Fases de Activación de la Arcilla con Agua</h3>
+          <div class="space-y-3 text-sm text-earth-800 mb-4">
+            <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200">
+              <div class="font-bold text-sky-900">Fase 1: Hidratación e Hinchamiento Lento</div>
+              <p class="text-xs text-sky-800 mt-1">Al añadir agua, las moléculas penetran lentamente entre las láminas microscópicas de arcilla, separándolas y produciendo hinchamiento (por eso se requiere dejar reposar/curar el barro).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+              <div class="font-bold text-amber-900">Fase 2: Secado y Contracción (Cohesión Final)</div>
+              <p class="text-xs text-amber-800 mt-1">Al evaporarse el agua, las láminas de arcilla se contraen y se acercan, atrayendo fuertemente entre sí a los granos inertes (arena y grava) y consolidando el sólido.</p>
+            </div>
+          </div>
+
+          <h4 class="font-bold text-earth-950 text-sm mb-2">Identificación Visual por Color del Suelo</h4>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-stone-800 text-white"><strong>Oscuro / Negro:</strong> Materia orgánica o alta humedad.</div>
+            <div class="p-2.5 rounded-lg bg-slate-500 text-white"><strong>Gris azulado / Verdoso:</strong> Drenaje deficiente (reducción de hierro).</div>
+            <div class="p-2.5 rounded-lg bg-terracotta-600 text-white"><strong>Rojo / Amarillo / Marrón:</strong> Presencia de óxidos de hierro (buen drenaje).</div>
+            <div class="p-2.5 rounded-lg bg-amber-100 text-earth-900 border border-amber-300"><strong>Tonos claros / Blanquecinos:</strong> Presencia de carbonatos, sales o arenas silíceas.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRACCIONES DEL SUELO, GRANULOMETRÍA Y SIMULADOR INTERACTIVO -->
+      <div class="searchable-block bg-white rounded-2xl p-4 sm:p-6 card-shadow border border-earth-200">
+        <h3 class="text-xl sm:text-2xl font-extrabold text-earth-950 font-serif mb-2">Fracciones del Suelo, Granulometría y Proporciones Ideales</h3>
+        <p class="text-sm text-earth-600 mb-3">El suelo se divide en el <strong>Esqueleto inerte</strong> (Grava, Arena, Limo) y el <strong>Aglutinante activo</strong> (Arcilla).</p>
+        <p class="text-[11px] text-earth-500 sm:hidden mb-2">← Desliza la tabla horizontalmente →</p>
+
+        <div class="table-scroll-wrapper border border-earth-200 mb-6">
+          <table class="w-full min-w-[640px] text-xs sm:text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-earth-900 text-white">
+                <th class="p-3">Fracción</th>
+                <th class="p-3">Rol Estructural</th>
+                <th class="p-3">Tamaño (Clasif. USDA / ISO)</th>
+                <th class="p-3">Tamaño (Clasif. ASTM / USCS)</th>
+                <th class="p-3">Proporción Ideal</th>
+                <th class="p-3">Método de Separación</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-earth-200">
+              <tr class="bg-earth-50">
+                <td class="p-3 font-bold text-earth-950">Grava</td>
+                <td class="p-3">Esqueleto grueso</td>
+                <td class="p-3">&gt; 2 mm</td>
+                <td class="p-3">&gt; 4.75 mm (Tamiz N°4)</td>
+                <td class="p-3 font-bold text-terracotta-700">0 – 15%</td>
+                <td class="p-3">Ensayo de Tamizado (3"=76.2 mm a N°4=4.75 mm)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-earth-950">Arena</td>
+                <td class="p-3">Esqueleto fino (reduce retracción)</td>
+                <td class="p-3">0.05 – 2 mm</td>
+                <td class="p-3">0.075 – 4.75 mm (N°200 a N°4)</td>
+                <td class="p-3 font-bold text-terracotta-700">40 – 65%</td>
+                <td class="p-3">Ensayo de Tamizado (hasta N°200 = 0.075 mm)</td>
+              </tr>
+              <tr class="bg-earth-50">
+                <td class="p-3 font-bold text-earth-950">Limo</td>
+                <td class="p-3">Relleno intermedio (sin cohesión)</td>
+                <td class="p-3">0.002 – 0.05 mm</td>
+                <td class="p-3">0.002 – 0.075 mm</td>
+                <td class="p-3 font-bold text-terracotta-700">18 – 35%</td>
+                <td class="p-3">Ensayo de Sedimentación (densímetro/hidrómetro)</td>
+              </tr>
+              <tr class="bg-terracotta-50">
+                <td class="p-3 font-bold text-terracotta-900">Arcilla</td>
+                <td class="p-3 font-semibold text-terracotta-900">Aglutinante natural (cohesión)</td>
+                <td class="p-3 font-semibold">&lt; 0.002 mm</td>
+                <td class="p-3 font-semibold">&lt; 0.002 mm</td>
+                <td class="p-3 font-black text-terracotta-800">15 – 20%</td>
+                <td class="p-3">Ensayo de Sedimentación (densidad de solución)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bg-earth-50 border border-earth-200 rounded-xl p-4 mb-6 text-xs text-earth-800">
+          <strong>Subdivisiones granulométricas de la Arena:</strong> Muy gruesa (<strong>1 – 2 mm</strong>) | Gruesa (<strong>0.5 – 1 mm</strong>) | Media (<strong>0.25 – 0.5 mm</strong>) | Fina (<strong>0.1 – 0.25 mm</strong>) | Muy fina (<strong>0.05 – 0.1 mm</strong>).<br>
+          <strong>Tamices clave ASTM:</strong> Tamiz <strong>3" = 76.2 mm</strong> | Tamiz <strong>N°4 = 4.75 mm</strong> (límite grava/arena) | Tamiz <strong>N°40 = 0.425 mm</strong> (usado en Límites de Atterberg) | Tamiz <strong>N°200 = 0.075 mm</strong> (límite arena/finos).
+        </div>
+
+        <!-- SIMULADOR INTERACTIVO DE PROPORCIONES DEL SUELO -->
+        <div class="bg-gradient-to-r from-earth-900 to-earth-800 text-white rounded-2xl p-4 sm:p-5 border border-ochre-500/40">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="text-xs font-bold uppercase text-ochre-400">Herramienta Interactiva de Laboratorio</span>
+              <h4 class="text-base sm:text-lg font-bold">Simulador de Dosificación Granulométrica del Suelo</h4>
+            </div>
+            <div class="grid grid-cols-1 xs:grid-cols-2 gap-2 w-full sm:w-auto">
+              <button onclick="setSoilPreset(10, 50, 22, 18)" class="min-h-[42px] text-xs bg-emerald-600 hover:bg-emerald-500 px-3 py-2 rounded-xl font-bold transition text-center">Muestra Óptima</button>
+              <button onclick="setSoilPreset(5, 40, 10, 45)" class="min-h-[42px] text-xs bg-red-600 hover:bg-red-500 px-3 py-2 rounded-xl font-bold transition text-center">Muestra Preg. 5 (Error)</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            <div class="space-y-4 text-xs sm:text-sm">
+              <div>
+                <div class="flex justify-between mb-2"><span>Grava (Ideal: 0–15%)</span><span id="valGrava" class="font-bold text-ochre-300">10%</span></div>
+                <input type="range" id="sliderGrava" min="0" max="50" value="10" oninput="updateSoilSimulator()" class="w-full">
+              </div>
+              <div>
+                <div class="flex justify-between mb-2"><span>Arena (Ideal: 40–65%)</span><span id="valArena" class="font-bold text-ochre-300">50%</span></div>
+                <input type="range" id="sliderArena" min="0" max="85" value="50" oninput="updateSoilSimulator()" class="w-full">
+              </div>
+              <div>
+                <div class="flex justify-between mb-2"><span>Limo (Ideal: 18–35%)</span><span id="valLimo" class="font-bold text-ochre-300">22%</span></div>
+                <input type="range" id="sliderLimo" min="0" max="60" value="22" oninput="updateSoilSimulator()" class="w-full">
+              </div>
+              <div>
+                <div class="flex justify-between mb-2"><span>Arcilla (Ideal: 15–20%)</span><span id="valArcilla" class="font-bold text-terracotta-300">18%</span></div>
+                <input type="range" id="sliderArcilla" min="0" max="60" value="18" oninput="updateSoilSimulator()" class="w-full">
+              </div>
+            </div>
+
+            <div id="soilDiagnosticBox" class="bg-white/10 rounded-xl p-4 border border-white/15 space-y-2 text-xs sm:text-sm">
+              <!-- Dinámico vía JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLASTICIDAD Y LÍMITES DE ATTERBERG -->
+      <div class="searchable-block bg-white rounded-2xl p-6 card-shadow border border-earth-200">
+        <h3 class="text-xl sm:text-2xl font-extrabold text-earth-950 font-serif mb-2">Plasticidad y Límites de Atterberg (Norma ASTM D4318)</h3>
+        <p class="text-sm text-earth-700 mb-4">Se evalúan sobre la fracción fina que pasa el <strong>Tamiz N°40 (0.425 mm)</strong>, definiendo las fronteras de humedad entre los 4 estados de consistencia del suelo:</p>
+
+        <!-- Diagrama Visual de Estados de Atterberg -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 mb-5 text-center text-xs">
+          <div class="p-3 rounded-xl bg-stone-200 text-stone-900 border border-stone-300">
+            <div class="font-black text-sm">1. ESTADO SÓLIDO</div>
+            <div class="text-[11px] mt-1">Sin retracción al secarse</div>
+            <div class="mt-2 font-bold text-terracotta-800 bg-white rounded py-1">→ Límite de Retracción (LR)</div>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-100 text-amber-950 border border-amber-300">
+            <div class="font-black text-sm">2. SEMISÓLIDO</div>
+            <div class="text-[11px] mt-1">Con retracción volumétrica</div>
+            <div class="mt-2 font-bold text-terracotta-800 bg-white rounded py-1">→ Límite Plástico (LP)</div>
+          </div>
+          <div class="p-3 rounded-xl bg-terracotta-100 text-terracotta-950 border-2 border-terracotta-500">
+            <div class="font-black text-sm">3. ESTADO PLÁSTICO</div>
+            <div class="text-[11px] mt-1">Moldeable sin agrietarse (IP = LL - LP)</div>
+            <div class="mt-2 font-bold text-terracotta-800 bg-white rounded py-1">→ Límite Líquido (LL)</div>
+          </div>
+          <div class="p-3 rounded-xl bg-sky-100 text-sky-950 border border-sky-300">
+            <div class="font-black text-sm">4. ESTADO LÍQUIDO</div>
+            <div class="text-[11px] mt-1">Fluye como fluido viscoso</div>
+            <div class="mt-2 font-bold text-sky-800 bg-white rounded py-1">Humedad &gt; LL</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-earth-50 border border-earth-200">
+            <h4 class="font-bold text-earth-950 mb-1">Límite Líquido (LL)</h4>
+            <p class="text-earth-700">Determinado mediante el <strong>Aparato de Casagrande</strong>: es el contenido de humedad (%) al cual una ranura estándar de 2 mm se cierra a lo largo de <strong>13 mm (½ pulgada)</strong> tras aplicar exactamente <strong>25 golpes</strong>.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-earth-50 border border-earth-200">
+            <h4 class="font-bold text-earth-950 mb-1">Límite Plástico (LP)</h4>
+            <p class="text-earth-700">Contenido de humedad (%) mínimo en el cual el suelo puede amasarse con la palma sobre una <strong>placa de vidrio esmerilado</strong> formando un <strong>cordón de 3.2 mm (1/8") de diámetro</strong> justo antes de empezar a desmoronarse.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-terracotta-50 border border-terracotta-200">
+            <h4 class="font-bold text-terracotta-950 mb-1">Índice de Plasticidad (IP)</h4>
+            <p class="text-terracotta-900 font-mono font-bold text-base my-1">IP = LL - LP</p>
+            <p class="text-earth-800 text-xs">Mide el rango de humedad en el que el suelo se comporta plásticamente. Valores altos indican alta presencia de arcillas expansivas.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOS 4 ENSAYOS DE CAMPO + SIMULADOR DEL ROLLO -->
+      <div class="searchable-block bg-white rounded-2xl p-6 card-shadow border border-earth-200">
+        <h3 class="text-xl sm:text-2xl font-extrabold text-earth-950 font-serif mb-2">Los 4 Ensayos de Campo Rápidos</h3>
+        <p class="text-sm text-earth-600 mb-5">Pruebas prácticas in-situ para evaluar cohesión, plasticidad y contenido de arcilla sin equipo de laboratorio.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div class="p-4 rounded-xl bg-earth-50 border border-earth-200">
+            <div class="font-extrabold text-terracotta-800 text-base mb-1">1. Ensayo de Caída de la Bola</div>
+            <p class="text-xs text-earth-700 mb-2"><strong>Procedimiento:</strong> Formar una bola húmeda de <strong>3 cm de diámetro</strong> (humedad justa para que no se pegue a las manos) y dejarla caer libremente desde <strong>1 metro de altura</strong> sobre una superficie plana y dura.</p>
+            <ul class="text-xs space-y-1 text-earth-800">
+              <li>• <strong>Muy esparcida / desintegrada:</strong> Tierra demasiado arenosa / bajo contenido de arcilla.</li>
+              <li>• <strong>Poco esparcida / mantiene casi su forma:</strong> Tierra muy arcillosa (requiere añadir arena).</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-earth-50 border border-earth-200">
+            <div class="font-extrabold text-terracotta-800 text-base mb-1">2. Ensayo del Rollo (Cordón)</div>
+            <p class="text-xs text-earth-700 mb-2"><strong>Procedimiento:</strong> Moldear un cilindro/cordón de barro húmedo de <strong>200 mm de largo × 25 mm de diámetro</strong> y deslizarlo lentamente sobre el borde de una mesa hasta que se rompa por su propio peso.</p>
+            <ul class="text-xs space-y-1 text-earth-800">
+              <li>• <strong>0 – 80 mm:</strong> Ruptura temprana → Poca arcilla / exceso de arena.</li>
+              <li>• <strong class="text-emerald-700">80 – 120 mm:</strong> <strong>Zona ideal</strong> → Plasticidad y cohesión óptimas.</li>
+              <li>• <strong>&gt; 120 mm:</strong> Ruptura tardía → Exceso de arcilla (alta retracción).</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-earth-50 border border-earth-200">
+            <div class="font-extrabold text-terracotta-800 text-base mb-1">3. Ensayo de Lavado (Tacto)</div>
+            <p class="text-xs text-earth-700 mb-2"><strong>Procedimiento:</strong> Frotar una pequeña muestra de barro húmedo entre las palmas y dedos de las manos.</p>
+            <ul class="text-xs space-y-1 text-earth-800">
+              <li>• <strong>Se sienten partículas ásperas que raspan:</strong> Suelo arenoso.</li>
+              <li>• <strong>Pegajoso al tacto, pero al secarse se limpia frotando en seco:</strong> Suelo limoso.</li>
+              <li>• <strong>Muy pegajoso/jabonoso y requiere agua para limpiarse:</strong> Suelo arcilloso.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-earth-50 border border-earth-200">
+            <div class="font-extrabold text-terracotta-800 text-base mb-1">4. Ensayo de Presencia de Arcilla (4 Bolitas)</div>
+            <p class="text-xs text-earth-700 mb-2"><strong>Procedimiento:</strong> Elaborar <strong>4 bolitas</strong> de tierra húmeda, dejarlas secar completamente durante <strong>48 horas</strong> y presionar cada una fuertemente entre los dedos <strong>pulgar e índice</strong>.</p>
+            <ul class="text-xs space-y-1 text-earth-800">
+              <li>• <strong>Si se rompe alguna:</strong> Repetir la prueba para verificar.</li>
+              <li>• <strong>Si vuelve a romperse:</strong> Falta arcilla (cohesión insuficiente).</li>
+              <li>• <strong class="text-emerald-700">Si ninguna se rompe:</strong> El suelo tiene suficiente arcilla y es <strong>apto</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- SIMULADOR INTERACTIVO DEL ENSAYO DEL ROLLO -->
+        <div class="bg-earth-100 border border-earth-300 rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3">
+            <h4 class="font-bold text-earth-950 text-base">Simulador Interactivo: Ensayo del Rollo (200 mm × 25 mm)</h4>
+            <div class="grid grid-cols-3 gap-1.5 w-full sm:w-auto text-xs">
+              <button onclick="setRolloVal(50)" class="min-h-[40px] px-2 py-1.5 rounded-lg bg-amber-200 text-amber-950 font-bold text-center">A (50 mm)</button>
+              <button onclick="setRolloVal(100)" class="min-h-[40px] px-2 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-center">B (100 mm)</button>
+              <button onclick="setRolloVal(145)" class="min-h-[40px] px-2 py-1.5 rounded-lg bg-red-200 text-red-950 font-bold text-center">C (145 mm)</button>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center gap-4">
+            <div class="w-full sm:w-1/2">
+              <label class="text-xs sm:text-sm font-bold text-earth-800 block mb-2">Longitud de ruptura al deslizar sobre la mesa: <span id="rolloLengthText" class="text-terracotta-700 text-base">100 mm</span></label>
+              <input type="range" id="rolloSlider" min="20" max="180" value="100" oninput="updateRolloSim()" class="w-full">
+              <div class="flex justify-between text-[11px] font-bold text-earth-600 mt-2">
+                <span>20 mm (Arenosa)</span>
+                <span class="text-emerald-700">80 - 120 mm (IDEAL)</span>
+                <span>180 mm (Muy arcillosa)</span>
+              </div>
+            </div>
+            <div id="rolloResultBox" class="w-full sm:w-1/2 p-3.5 rounded-xl bg-emerald-100 border border-emerald-400 text-emerald-950 text-xs sm:text-sm font-medium">
+              <!-- Dinámico JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROPIEDADES MECÁNICAS Y TABLA DE RESISTENCIAS -->
+      <div class="searchable-block bg-white rounded-2xl p-4 sm:p-6 card-shadow border border-earth-200">
+        <h3 class="text-xl sm:text-2xl font-extrabold text-earth-950 font-serif mb-2">Propiedades Mecánicas: Compresión y Flexión</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5 text-sm">
+          <div class="p-4 rounded-xl bg-earth-50 border border-earth-200">
+            <h4 class="font-bold text-earth-950 mb-1">Resistencia a Compresión</h4>
+            <p class="text-earth-700 text-xs sm:text-sm">En elementos de tierra cruda oscila generalmente entre <strong>5 y 50 kg/cm² (0.49 a 4.9 N/mm²)</strong>. Es apta para muros portantes, pero debido a su baja capacidad a tracción requiere elementos de <strong>madera (o acero/hormigón) para estructuras horizontales</strong> (dinteles, vigas, entrepisos).</p>
+          </div>
+          <div class="p-4 rounded-xl bg-earth-50 border border-earth-200">
+            <h4 class="font-bold text-earth-950 mb-1">Resistencia a Flexión</h4>
+            <p class="text-earth-700 text-xs sm:text-sm">Tiene <strong>poca importancia estructural directa</strong> porque nunca se fabrican vigas ni losas de tierra sin reforzar. Incluso en arcillas puras como la <strong>caolinita</strong>, la resistencia a flexión promedio es <strong>inferior a 1.7 kg/cm²</strong>.</p>
+          </div>
+        </div>
+
+        <h4 class="font-bold text-earth-950 text-base mb-2">Tabla Comparativa de Densidades y Resistencias a Compresión por Sistema</h4>
+        <p class="text-[11px] text-earth-500 sm:hidden mb-2">← Desliza la tabla horizontalmente →</p>
+        <div class="table-scroll-wrapper border border-earth-200">
+          <table class="w-full min-w-[560px] text-xs sm:text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-earth-900 text-white">
+                <th class="p-3">Sistema Constructivo en Tierra</th>
+                <th class="p-3">Densidad Aparente (kg/m³)</th>
+                <th class="p-3">Resistencia a Compresión (N/mm² = MPa)</th>
+                <th class="p-3">Observación Técnica</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-earth-200">
+              <tr class="bg-earth-50">
+                <td class="p-3 font-bold text-earth-950">Adobe</td>
+                <td class="p-3">1,200 – 1,500 kg/m³</td>
+                <td class="p-3 font-bold text-terracotta-700">0.53 – 1.72 N/mm²</td>
+                <td class="p-3">Moldeado en estado plástico, secado natural sin compactación.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-earth-950">COB (Tierra apilada con fibra)</td>
+                <td class="p-3">1,615 kg/m³</td>
+                <td class="p-3 font-bold text-terracotta-700">1.0 N/mm²</td>
+                <td class="p-3">Mezcla plástica monolítica con fibra larga.</td>
+              </tr>
+              <tr class="bg-earth-50">
+                <td class="p-3 font-bold text-earth-950">Tapial (Tierra apisonada)</td>
+                <td class="p-3">1,900 – 2,200 kg/m³</td>
+                <td class="p-3 font-bold text-terracotta-700">3.0 – 4.0 N/mm²</td>
+                <td class="p-3">Alta densidad por compactación dinámica en encofrado.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-earth-950">BTC (Bloque Tierra Comprimida)</td>
+                <td class="p-3">1,700 – 2,000 kg/m³</td>
+                <td class="p-3 font-bold text-terracotta-700">1.0 – 5.0 N/mm²</td>
+                <td class="p-3">Prensado mecánico o manual de tierra húmeda.</td>
+              </tr>
+              <tr class="bg-emerald-50">
+                <td class="p-3 font-bold text-emerald-950">BTC Estabilizado (Bioterre)</td>
+                <td class="p-3 font-semibold">1,787.5 kg/m³</td>
+                <td class="p-3 font-black text-emerald-800">10.8 N/mm²</td>
+                <td class="p-3 text-emerald-900">Estabilización controlada de alta prestación mecánica.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CUESTIONARIO DE AUTOEVALUACIÓN - PDF 2 (10 PREGUNTAS) -->
+      <div id="quiz-container-pdf2" class="bg-gradient-to-br from-earth-900 via-earth-950 to-terracotta-950 text-white rounded-2xl p-4 sm:p-6 card-shadow border-2 border-ochre-500/60">
+        <!-- Renderizado dinámicamente por JS -->
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 4: PDF 3 - PREPARACIÓN, MEJORAMIENTO Y 12 TÉCNICAS            -->
+    <!-- ===================================================================== -->
+    <section id="sec4" class="study-section hidden space-y-8">
+      
+      <!-- 5 PASOS DE PREPARACIÓN DEL MATERIAL BASE -->
+      <div class="searchable-block bg-white rounded-2xl p-6 card-shadow border border-earth-200">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-terracotta-100 text-terracotta-800 mb-2">PDF 3 • PROCESAMIENTO, ESTABILIZACIÓN Y SISTEMAS CONSTRUCTIVOS</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-earth-950 font-serif">Los 5 Pasos de Preparación del Material Base</h2>
+        <p class="text-sm text-earth-600 mt-1 mb-5">Protocolo de obra para transformar la tierra extraída en una mezcla homogénea y de máxima cohesión.</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="p-4 rounded-xl bg-earth-50 border border-earth-200">
+            <span class="inline-block bg-earth-900 text-white text-xs font-bold px-2.5 py-0.5 rounded mb-2">Paso 1</span>
+            <h4 class="font-bold text-earth-950 text-sm">Evaluación y Ajuste</h4>
+            <p class="text-xs text-earth-700 mt-1">Analizar el suelo extraído y <strong>rebajar los terrones excesivamente arcillosos añadiendo arena</strong> para equilibrar la granulometría.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-earth-50 border border-earth-200">
+            <span class="inline-block bg-earth-900 text-white text-xs font-bold px-2.5 py-0.5 rounded mb-2">Paso 2</span>
+            <h4 class="font-bold text-earth-950 text-sm">Humedecimiento</h4>
+            <p class="text-xs text-earth-700 mt-1">Disponer la tierra en <strong>capas de 15 a 25 cm</strong> y dejarlas <strong>sumergidas en agua durante 2 a 4 días</strong> para hidratar los minerales arcillosos.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-earth-50 border border-earth-200">
+            <span class="inline-block bg-earth-900 text-white text-xs font-bold px-2.5 py-0.5 rounded mb-2">Paso 3</span>
+            <h4 class="font-bold text-earth-950 text-sm">Trituración / Tamizado</h4>
+            <p class="text-xs text-earth-700 mt-1">Deshacer grumos secos y pasar el material por zaranda o <strong>malla de gallinero in-situ</strong> para eliminar piedras grandes y raíces.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-earth-50 border border-earth-200">
+            <span class="inline-block bg-earth-900 text-white text-xs font-bold px-2.5 py-0.5 rounded mb-2">Paso 4</span>
+            <h4 class="font-bold text-earth-950 text-sm">Mezcla (Amasado)</h4>
+            <p class="text-xs text-earth-700 mt-1">Homogeneizar con <strong>pico y pala</strong>, seguido de <strong>amasado mecánico o tradicional con los pies o yunta</strong> de animales.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-terracotta-50 border border-terracotta-300">
+            <span class="inline-block bg-terracotta-700 text-white text-xs font-bold px-2.5 py-0.5 rounded mb-2">Paso 5</span>
+            <h4 class="font-bold text-terracotta-950 text-sm">Curado del Barro</h4>
+            <p class="text-xs text-earth-800 mt-1">Dejar <strong>reposar de 12 a 48 horas envuelto en plástico a la sombra</strong>. Permite la migración uniforme del agua entre láminas de arcilla, <strong>incrementando notablemente la cohesión</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MEJORAMIENTO DE CARACTERÍSTICAS Y TABLA 4.2 -->
+      <div class="searchable-block bg-white rounded-2xl p-6 card-shadow border border-earth-200">
+        <h3 class="text-xl sm:text-2xl font-extrabold text-earth-950 font-serif mb-4">Mejoramiento y Estabilización de Características</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-earth-50 border border-earth-200">
+            <h4 class="font-bold text-earth-950 text-base mb-1">A. Reducción del Exceso de Arcilla</h4>
+            <p class="text-earth-700">Para evitar fisuras por retracción en suelos muy arcillosos se añaden desengrasantes o estabilizantes físicos: <strong>arena, grava, pelos animales, estiércol de vaca o caballo, paja picada, cáscaras vegetales o aserrín</strong>.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-earth-50 border border-earth-200">
+            <h4 class="font-bold text-earth-950 text-base mb-1">B. Incremento de Resistencia a Compresión</h4>
+            <p class="text-earth-700">Se busca alcanzar <strong>10–50 kg/cm² (1–5 MPa)</strong>; la <strong>Norma Alemana DIN 18954 (189554)</strong> exige <strong>30–50 kg/cm² (3–5 MPa)</strong> para elementos portantes mediante optimización granulométrica, compactación y aditivos.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-ochre-50 border border-ochre-200">
+            <h4 class="font-bold text-ochre-950 text-base mb-1">C. Aditivos Minerales (Estabilización Química: Mínimo 5%)</h4>
+            <ul class="text-earth-800 space-y-1 mt-1">
+              <li>• <strong>Cal (aérea o hidráulica, ≥ 5%):</strong> Indicada para <strong>tierras ricas en arcilla</strong> (reacción puzolánica con las arcillas).</li>
+              <li>• <strong>Cemento Portland (≥ 5%):</strong> Indicado para <strong>tierras pobres en arcilla / arenosas</strong> (actúa como aglomerante hidráulico sobre los áridos).</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-terracotta-50 border border-terracotta-200">
+            <h4 class="font-bold text-terracotta-950 text-base mb-1">D. Adición de Fibras y Bloques Tierra-Paja</h4>
+            <p class="text-earth-800">Las fibras controlan la retracción. <strong>Fibras muy finas (pelos)</strong> pueden aumentar levemente tracción y compresión, pero la <strong>paja reduce la resistencia a compresión</strong>. Los <strong>Bloques Tierra-Paja</strong> (barbotina de tierra líquida + alta proporción de paja) tienen muy baja densidad, son <strong>excelentes aislantes térmicos para tabiques</strong>, <strong>no admiten carga</strong> y requieren estructura portante de madera.</p>
+          </div>
+        </div>
+
+        <!-- TABLA 4.2 EXACTA DEL PDF 3 -->
+        <div class="bg-earth-900 text-white rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div>
+              <span class="text-xs font-bold uppercase text-ochre-400">Dato Crítico de Examen (Pregunta 7a)</span>
+              <h4 class="text-base sm:text-lg font-bold">Tabla 4.2: Efecto del Porcentaje de Paja en Densidad y Resistencia a Compresión</h4>
+            </div>
+          </div>
+          <p class="text-[11px] text-earth-300 sm:hidden mb-2">← Desliza la tabla horizontalmente →</p>
+          <div class="table-scroll-wrapper border border-earth-700">
+            <table class="w-full min-w-[540px] text-xs sm:text-sm text-center border-collapse">
+              <thead>
+                <tr class="bg-earth-800 text-ochre-300">
+                  <th class="p-3">Contenido de Paja (%)</th>
+                  <th class="p-3">0% (Sin paja)</th>
+                  <th class="p-3">1% Paja</th>
+                  <th class="p-3">2% Paja</th>
+                  <th class="p-3">4% Paja</th>
+                  <th class="p-3">8% Paja</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-earth-700 bg-earth-950/60">
+                <tr>
+                  <td class="p-3 font-bold text-left text-earth-200">Densidad Aparente (kg/m³)</td>
+                  <td class="p-3 font-bold">1,882 kg/m³</td>
+                  <td class="p-3">1,701 kg/m³</td>
+                  <td class="p-3">1,571 kg/m³</td>
+                  <td class="p-3">1,247 kg/m³</td>
+                  <td class="p-3 text-ochre-300 font-bold">872 kg/m³</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-left text-earth-200">Resistencia a Compresión (N/mm²)</td>
+                  <td class="p-3 font-black text-emerald-400">2.2 N/mm²</td>
+                  <td class="p-3 text-amber-300">1.4 N/mm²</td>
+                  <td class="p-3 text-amber-300">1.3 N/mm²</td>
+                  <td class="p-3 text-terracotta-400">1.1 N/mm²</td>
+                  <td class="p-3 font-black text-red-400">0.3 N/mm²</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-earth-300 mt-2.5">*Conclusión: A mayor porcentaje de paja, disminuyen tanto la densidad (aumenta aislamiento térmico) como la resistencia a compresión.</p>
+        </div>
+      </div>
+
+      <!-- HUMEDAD Y LOS 4 ESTADOS FUNDAMENTALES + RUEDA DE LAS 12 TÉCNICAS CONSTRUCTIVAS -->
+      <div class="bg-white rounded-2xl p-6 card-shadow border border-earth-200">
+        <h3 class="text-xl sm:text-2xl font-extrabold text-earth-950 font-serif mb-2">Los 4 Estados de Humedad y la Rueda de las 12 Técnicas Constructivas</h3>
+        <p class="text-sm text-earth-600 mb-4">Clasificación taxonómica según el contenido de humedad de trabajo (generalmente entre <strong>20% y 30% de agua</strong> en estados moldeables):</p>
+
+        <!-- Filtro por Estado de Humedad (Táctil para celular) -->
+        <div class="grid grid-cols-1 xs:grid-cols-2 sm:flex sm:flex-wrap gap-2 mb-6">
+          <button onclick="filterTechniques('all')" class="tech-filter-btn min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-bold bg-earth-900 text-white text-center">Todas las 12 Técnicas</button>
+          <button onclick="filterTechniques('seco')" class="tech-filter-btn min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-bold bg-stone-200 text-stone-900 hover:bg-stone-300 text-center">1. Sólido / Seco (1–4)</button>
+          <button onclick="filterTechniques('humedo')" class="tech-filter-btn min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 text-center">2. Húmedo (5)</button>
+          <button onclick="filterTechniques('plastico')" class="tech-filter-btn min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-bold bg-terracotta-100 text-terracotta-900 hover:bg-terracotta-200 text-center">3. Plástico (6–10)</button>
+          <button onclick="filterTechniques('liquido')" class="tech-filter-btn min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-100 text-sky-900 hover:bg-sky-200 text-center">4. Líquido (11–12)</button>
+        </div>
+
+        <!-- GRID DE LAS 12 TÉCNICAS -->
+        <div id="techniquesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+          <!-- ESTADO SÓLIDO / SECO -->
+          <div class="tech-card searchable-block p-4 rounded-xl bg-stone-50 border-l-4 border-stone-600 border border-stone-200" data-state="seco">
+            <div class="flex items-center justify-between text-xs font-bold mb-1">
+              <span class="text-stone-700">TÉCNICA 01 • SÓLIDO / SECO</span>
+              <span class="bg-stone-200 text-stone-800 px-2 py-0.5 rounded">Subterránea</span>
+            </div>
+            <h4 class="font-extrabold text-earth-950 text-base">1. Excavar</h4>
+            <p class="text-xs text-earth-700 mt-1.5 leading-relaxed">Sustracción directa del terreno natural cohesivo (roca sedimentaria blanda, margas, calizas o loess) para crear espacios habitables subterráneos o semisubterráneos. Ejemplo emblemático: <strong>Matmata (Túnez)</strong>.</p>
+          </div>
+
+          <div class="tech-card searchable-block p-4 rounded-xl bg-stone-50 border-l-4 border-stone-600 border border-stone-200" data-state="seco">
+            <div class="flex items-center justify-between text-xs font-bold mb-1">
+              <span class="text-stone-700">TÉCNICA 02 • SÓLIDO / SECO</span>
+              <span class="bg-stone-200 text-stone-800 px-2 py-0.5 rounded">Bioclimática</span>
+            </div>
+            <h4 class="font-extrabold text-earth-950 text-base">2. Cubrir (Techos Verdes)</h4>
+            <p class="text-xs text-earth-700 mt-1.5 leading-relaxed">Colocación de capas de tierra y vegetación sobre cubiertas estructurales (impermeabilizadas) para aportar <strong>inercia térmica</strong>, aislamiento acústico y protección solar.</p>
+          </div>
+
+          <div class="tech-card searchable-block p-4 rounded-xl bg-stone-50 border-l-4 border-stone-600 border border-stone-200" data-state="seco">
+            <div class="flex items-center justify-between text-xs font-bold mb-1">
+              <span class="text-stone-700">TÉCNICA 03 • SÓLIDO / SECO</span>
+              <span class="bg-stone-200 text-stone-800 px-2 py-0.5 rounded">Encofrado Perdido</span>
+            </div>
+            <h4 class="font-extrabold text-earth-950 text-base">3. Llenar (Superadobe / Cal-Earth)</h4>
+            <p class="text-xs text-earth-700 mt-1.5 leading-relaxed">Relleno de elementos contenedores o <strong>encofrado perdido</strong>: sacos de polipropileno continuos o individuales rellenos de tierra apisonada dispuestos en hiladas unidas con <strong>alambre de púas</strong> (sistema <strong>Superadobe / Cal-Earth</strong> de Nader Khalili), o relleno de neumáticos/gaviones.</p>
+          </div>
+
+          <div class="tech-card searchable-block p-4 rounded-xl bg-stone-50 border-l-4 border-stone-600 border border-stone-200" data-state="seco">
+            <div class="flex items-center justify-between text-xs font-bold mb-1">
+              <span class="text-stone-700">TÉCNICA 04 • SÓLIDO / SECO</span>
+              <span class="bg-stone-200 text-stone-800 px-2 py-0.5 rounded">Extracción Directa</span>
+            </div>
+            <h4 class="font-extrabold text-earth-950 text-base">4. Cortar</h4>
+            <p class="text-xs text-earth-700 mt-1.5 leading-relaxed">Corte directo de bloques del suelo natural endurecido: <strong>bloques lateríticos en zonas tropicales</strong> (que endurecen irreversiblemente al exponerse al aire) y <strong>terrones de césped</strong> (champa) en zonas frías o páramos.</p>
+          </div>
+
+          <!-- ESTADO HÚMEDO -->
+          <div class="tech-card searchable-block p-4 rounded-xl bg-amber-50/70 border-l-4 border-amber-500 border border-amber-200" data-state="humedo">
+            <div class="flex items-center justify-between text-xs font-bold mb-1">
+              <span class="text-amber-800">TÉCNICA 05 • ESTADO HÚMEDO</span>
+              <span class="bg-amber-200 text-amber-950 px-2 py-0.5 rounded">Tapial &amp; BTC</span>
+            </div>
+            <h4 class="font-extrabold text-earth-950 text-base">5. Compactar (Tapia y BTC)</h4>
+            <p class="text-xs text-earth-700 mt-1.5 leading-relaxed">Densificación mecánica de tierra ligeramente húmeda (aprox. 10-12% humedad óptima Proctor). Comprende dos grandes sistemas:<br>• <strong>Tapial / Tapia:</strong> compactación por capas sucesivas dentro de un <strong>encofrado</strong> con pisón manual o neumático.<br>• <strong>BTC (Bloque de Tierra Comprimida):</strong> prensado de tierra húmeda en moldes mediante <strong>prensa manual (CINVA-Ram) o mecánica</strong>.</p>
+          </div>
+
+          <!-- ESTADO PLÁSTICO -->
+          <div class="tech-card searchable-block p-4 rounded-xl bg-terracotta-50/70 border-l-4 border-terracotta-600 border border-terracotta-200" data-state="plastico">
+            <div class="flex items-center justify-between text-xs font-bold mb-1">
+              <span class="text-terracotta-800">TÉCNICA 06 • ESTADO PLÁSTICO</span>
+              <span class="bg-terracotta-200 text-terracotta-950 px-2 py-0.5 rounded">Alfarería Arquitectónica</span>
+            </div>
+            <h4 class="font-extrabold text-earth-950 text-base">6. Moldear (Modelado Directo)</h4>
+            <p class="text-xs text-earth-700 mt-1.5 leading-relaxed">Levantamiento monolítico escultórico a mano sin moldes rígidos, como la técnica del <strong>alfarero en África / Camerún</strong> (viviendas obus de los Musgum con nervaduras estructurales exteriores).</p>
+          </div>
+
+          <div class="tech-card searchable-block p-4 rounded-xl bg-terracotta-50/70 border-l-4 border-terracotta-600 border border-terracotta-200" data-state="plastico">
+            <div class="flex items-center justify-between text-xs font-bold mb-1">
+              <span class="text-terracotta-800">TÉCNICA 07 • ESTADO PLÁSTICO</span>
+              <span class="bg-terracotta-200 text-terracotta-950 px-2 py-0.5 rounded">Preg. 7c Examen</span>
+            </div>
+            <h4 class="font-extrabold text-earth-950 text-base">7. Amontonar (Bolas de Tierra / COB)</h4>
+            <p class="text-xs text-earth-700 mt-1.5 leading-relaxed">Consiste en hacer <strong>bolas o panes de tierra moldeados a mano que se amontonan directamente en estado plástico sin mortero</strong>. Es considerada una <strong>variante pobre del adobe</strong> (y base del COB cuando incorpora fibra larga).</p>
+          </div>
+
+          <div class="tech-card searchable-block p-4 rounded-xl bg-terracotta-50/70 border-l-4 border-terracotta-600 border border-terracotta-200" data-state="plastico">
+            <div class="flex items-center justify-between text-xs font-bold mb-1">
+              <span class="text-terracotta-800">TÉCNICA 08 • ESTADO PLÁSTICO</span>
+              <span class="bg-terracotta-200 text-terracotta-950 px-2 py-0.5 rounded">Mampostería</span>
+            </div>
+            <h4 class="font-extrabold text-earth-950 text-base">8. Modular (Adobe)</h4>
+            <p class="text-xs text-earth-700 mt-1.5 leading-relaxed">Conformación de <strong>bloques de tierra en estado plástico dentro de moldes</strong> (adoberas de madera/metal), desmoldados inmediatamente y <strong>secados naturalmente al aire libre/sol</strong>, para luego asentarse con mortero de barro.</p>
+          </div>
+
+          <div class="tech-card searchable-block p-4 rounded-xl bg-terracotta-50/70 border-l-4 border-terracotta-600 border border-terracotta-200" data-state="plastico">
+            <div class="flex items-center justify-between text-xs font-bold mb-1">
+              <span class="text-terracotta-800">TÉCNICA 09 • ESTADO PLÁSTICO</span>
+              <span class="bg-terracotta-200 text-terracotta-950 px-2 py-0.5 rounded">Industrializada</span>
+            </div>
+            <h4 class="font-extrabold text-earth-950 text-base">9. Extruir</h4>
+            <p class="text-xs text-earth-700 mt-1.5 leading-relaxed">Paso forzado de pasta de tierra plástica a través de una boquilla mediante una <strong>máquina extrusora con tornillo sin fin</strong>, generando piezas continuas macizas o perforadas cortadas a medida.</p>
+          </div>
+
+          <div class="tech-card searchable-block p-4 rounded-xl bg-terracotta-50/70 border-l-4 border-terracotta-600 border border-terracotta-200" data-state="plastico">
+            <div class="flex items-center justify-between text-xs font-bold mb-1">
+              <span class="text-terracotta-800">TÉCNICA 10 • ESTADO PLÁSTICO</span>
+              <span class="bg-terracotta-200 text-terracotta-950 px-2 py-0.5 rounded">Sismorresistente</span>
+            </div>
+            <h4 class="font-extrabold text-earth-950 text-base">10. Dar Forma (Quincha / Bahareque)</h4>
+            <p class="text-xs text-earth-700 mt-1.5 leading-relaxed">Aplicación o lanzamiento de <strong>barro plástico sobre un entramado estructural flexible de madera, caña guadúa o carrizo</strong>, logrando muros livianos y de excelente comportamiento frente a sismos.</p>
+          </div>
+
+          <!-- ESTADO LÍQUIDO -->
+          <div class="tech-card searchable-block p-4 rounded-xl bg-sky-50/70 border-l-4 border-sky-600 border border-sky-200" data-state="liquido">
+            <div class="flex items-center justify-between text-xs font-bold mb-1">
+              <span class="text-sky-800">TÉCNICA 11 • ESTADO LÍQUIDO</span>
+              <span class="bg-sky-200 text-sky-950 px-2 py-0.5 rounded">Monolítica</span>
+            </div>
+            <h4 class="font-extrabold text-earth-950 text-base">11. Vertir (Tierra Vertida / Tierra-Paja)</h4>
+            <p class="text-xs text-earth-700 mt-1.5 leading-relaxed"><strong>Tierra vertida fluida dentro de un molde o encofrado de manera análoga al hormigón</strong> (usualmente estabilizada con puzolanas/cemento/cal para controlar la retracción por alta agua), o vertido de mezcla ligera <strong>tierra-paja</strong>.</p>
+          </div>
+
+          <div class="tech-card searchable-block p-4 rounded-xl bg-sky-50/70 border-l-4 border-sky-600 border border-sky-200" data-state="liquido">
+            <div class="flex items-center justify-between text-xs font-bold mb-1">
+              <span class="text-sky-800">TÉCNICA 12 • ESTADO LÍQUIDO</span>
+              <span class="bg-sky-200 text-sky-950 px-2 py-0.5 rounded">Acabados</span>
+            </div>
+            <h4 class="font-extrabold text-earth-950 text-base">12. Aplicar (Revoques y Pinturas)</h4>
+            <p class="text-xs text-earth-700 mt-1.5 leading-relaxed">Aplicación de <strong>revoques, enlucidos y pinturas de tierra en capas finas viscosas</strong> (barbotinas con áridos finos y fibras cortas) para proteger los muros contra la erosión hídrica/eólica y permitir la transpirabilidad.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CUESTIONARIO DE AUTOEVALUACIÓN - PDF 3 (10 PREGUNTAS) -->
+      <div id="quiz-container-pdf3" class="bg-gradient-to-br from-earth-900 via-earth-950 to-terracotta-950 text-white rounded-2xl p-4 sm:p-6 card-shadow border-2 border-ochre-500/60">
+        <!-- Renderizado dinámicamente por JS -->
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-earth-950 text-earth-300 text-xs py-6 mt-12 border-t border-earth-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <div>
+        <strong class="text-white">Construcciones V — Arquitectura en Tierra</strong> | Universidad Católica de Cuenca (7mo B)
+      </div>
+      <div>
+        Material compilado íntegramente de los 3 PDFs de cátedra y el Examen Interciclo Resuelto.
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT DE INTERACTIVIDAD Y MOTOR DE CUESTIONARIOS -->
+  <script>
+    // 1. NAVEGACIÓN POR PESTAÑAS (4 SECCIONES EXACTAS)
+    function switchTab(sectionId) {
+      const sections = ['sec1', 'sec2', 'sec3', 'sec4'];
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        const btn = document.getElementById('btn-' + id);
+        if (id === sectionId) {
+          el.classList.remove('hidden');
+          btn.classList.remove('tab-inactive');
+          btn.classList.add('tab-active');
+        } else {
+          el.classList.add('hidden');
+          btn.classList.remove('tab-active');
+          btn.classList.add('tab-inactive');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 2. HERRAMIENTAS DEL EXAMEN (SECCIÓN 1)
+    let quizMode = false;
+    let answeredQuestions = new Set();
+    let correctScore = 0;
+
+    function toggleQuizMode() {
+      quizMode = !quizMode;
+      const btnLabel = document.getElementById('quizModeLabel');
+      const scoreBox = document.getElementById('quizScoreBox');
+      const badges = document.querySelectorAll('.status-badge');
+      const justBoxes = document.querySelectorAll('.justification-box');
+      const markedTags = document.querySelectorAll('.marked-tag');
+      const correctTags = document.querySelectorAll('.correct-tag');
+      const correctOpts = document.querySelectorAll('.correct-option');
+
+      if (quizMode) {
+        btnLabel.textContent = 'Salir de Autoevaluación (Mostrar Solucionario)';
+        scoreBox.classList.remove('hidden');
+        answeredQuestions.clear();
+        correctScore = 0;
+        updatePracticeScore();
+
+        badges.forEach(b => b.classList.add('hidden'));
+        justBoxes.forEach(j => j.classList.add('hidden'));
+        markedTags.forEach(m => m.classList.add('hidden'));
+        correctTags.forEach(c => c.classList.add('hidden'));
+        correctOpts.forEach(o => {
+          o.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-2');
+          o.classList.add('border-earth-200', 'bg-earth-50/50', 'cursor-pointer', 'hover:border-ochre-500');
+        });
+        document.querySelectorAll('.option-item').forEach(o => {
+          o.classList.remove('border-red-300', 'bg-red-50/70', 'ring-2', 'ring-emerald-500', 'ring-red-500');
+          o.classList.add('cursor-pointer');
+        });
+      } else {
+        btnLabel.textContent = 'Activar Modo Autoevaluación (Ocultar Respuestas)';
+        scoreBox.classList.add('hidden');
+
+        badges.forEach(b => b.classList.remove('hidden'));
+        justBoxes.forEach(j => j.classList.remove('hidden'));
+        markedTags.forEach(m => m.classList.remove('hidden'));
+        correctTags.forEach(c => c.classList.remove('hidden'));
+        correctOpts.forEach(o => {
+          o.classList.add('border-emerald-500', 'bg-emerald-50', 'border-2');
+          o.classList.remove('border-earth-200', 'bg-earth-50/50', 'cursor-pointer', 'hover:border-ochre-500');
+        });
+        document.querySelectorAll('.option-item').forEach(o => {
+          o.classList.remove('cursor-pointer', 'ring-2', 'ring-emerald-500', 'ring-red-500');
+        });
+      }
+    }
+
+    function selectPracticeOption(element, qNum, isCorrect) {
+      if (!quizMode) return;
+      const card = element.closest('.exam-card');
+      const justBox = card.querySelector('.justification-box');
+      justBox.classList.remove('hidden');
+
+      if (isCorrect) {
+        element.classList.add('bg-emerald-100', 'border-emerald-500', 'ring-2', 'ring-emerald-500');
+        if (!answeredQuestions.has(qNum)) {
+          answeredQuestions.add(qNum);
+          correctScore++;
+          updatePracticeScore();
+        }
+      } else {
+        element.classList.add('bg-red-100', 'border-red-500', 'ring-2', 'ring-red-500');
+        answeredQuestions.add(qNum);
+        updatePracticeScore();
+      }
+    }
+
+    function updatePracticeScore() {
+      document.getElementById('practiceScore').textContent = `${correctScore} aciertos (${answeredQuestions.size}`;
+    }
+
+    function filterExamCards(type) {
+      const cards = document.querySelectorAll('.exam-card');
+      cards.forEach(card => {
+        if (type === 'all' || card.dataset.status === type) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // 3. SIMULADOR DE PROPORCIONES DEL SUELO (SECCIÓN 3)
+    function setSoilPreset(g, a, l, ar) {
+      document.getElementById('sliderGrava').value = g;
+      document.getElementById('sliderArena').value = a;
+      document.getElementById('sliderLimo').value = l;
+      document.getElementById('sliderArcilla').value = ar;
+      updateSoilSimulator();
+    }
+
+    function updateSoilSimulator() {
+      const g = parseInt(document.getElementById('sliderGrava').value);
+      const a = parseInt(document.getElementById('sliderArena').value);
+      const l = parseInt(document.getElementById('sliderLimo').value);
+      const ar = parseInt(document.getElementById('sliderArcilla').value);
+      const total = g + a + l + ar;
+
+      document.getElementById('valGrava').textContent = g + '%';
+      document.getElementById('valArena').textContent = a + '%';
+      document.getElementById('valLimo').textContent = l + '%';
+      document.getElementById('valArcilla').textContent = ar + '%';
+
+      const gOk = g >= 0 && g <= 15;
+      const aOk = a >= 40 && a <= 65;
+      const lOk = l >= 18 && l <= 35;
+      const arOk = ar >= 15 && ar <= 20;
+      const sumOk = total === 100;
+
+      const box = document.getElementById('soilDiagnosticBox');
+      let statusHtml = `<div class="flex justify-between items-center border-b border-white/15 pb-2">
+        <span class="font-bold">Suma Total: <span class="${sumOk ? 'text-emerald-400' : 'text-amber-300'}">${total}%</span> ${!sumOk ? '(Ajustar a 100%)' : '✓'}</span>
+        <span class="px-2 py-0.5 rounded font-bold ${gOk && aOk && lOk && arOk && sumOk ? 'bg-emerald-500 text-white' : 'bg-red-500 text-white'}">
+          ${gOk && aOk && lOk && arOk && sumOk ? 'MEZCLA ÓPTIMA' : 'FUERA DE RANGO'}
+        </span>
+      </div>`;
+
+      statusHtml += `<ul class="space-y-1 pt-1">
+        <li>• Grava (${g}%): <span class="${gOk ? 'text-emerald-300' : 'text-red-300 font-bold'}">${gOk ? 'Dentro de rango (0-15%)' : 'Exceso de grava (>15%)'}</span></li>
+        <li>• Arena (${a}%): <span class="${aOk ? 'text-emerald-300' : 'text-red-300 font-bold'}">${aOk ? 'Dentro de rango (40-65%)' : (a < 40 ? 'Baja arena (<40%): riesgo retracción' : 'Exceso arena (>65%): baja cohesión')}</span></li>
+        <li>• Limo (${l}%): <span class="${lOk ? 'text-emerald-300' : 'text-red-300 font-bold'}">${lOk ? 'Dentro de rango (18-35%)' : (l < 18 ? 'Bajo limo (<18%)' : 'Exceso de limo (>35%): polvo/erosión')}</span></li>
+        <li>• Arcilla (${ar}%): <span class="${arOk ? 'text-emerald-300' : 'text-red-300 font-bold'}">${arOk ? 'Dentro de rango (15-20%)' : (ar < 15 ? 'Poca arcilla (<15%): se desmorona' : 'Exceso arcilla (>20%): fisuras severas')}</span></li>
+      </ul>`;
+
+      box.innerHTML = statusHtml;
+    }
+
+    // 4. SIMULADOR DEL ENSAYO DEL ROLLO (SECCIÓN 3)
+    function setRolloVal(val) {
+      document.getElementById('rolloSlider').value = val;
+      updateRolloSim();
+    }
+
+    function updateRolloSim() {
+      const val = parseInt(document.getElementById('rolloSlider').value);
+      document.getElementById('rolloLengthText').textContent = val + ' mm';
+      const box = document.getElementById('rolloResultBox');
+
+      if (val < 80) {
+        box.className = 'w-full sm:w-1/2 p-3.5 rounded-xl bg-amber-100 border border-amber-400 text-amber-950 text-xs font-medium';
+        box.innerHTML = `<strong>Ruptura Temprana (${val} mm &lt; 80 mm):</strong> Tierra demasiado arenosa y con baja cohesión. Requiere añadir tierra arcillosa.`;
+      } else if (val <= 120) {
+        box.className = 'w-full sm:w-1/2 p-3.5 rounded-xl bg-emerald-100 border border-emerald-500 text-emerald-950 text-xs font-medium';
+        box.innerHTML = `<strong>✓ Rango Óptimo (${val} mm ∈ [80 - 120 mm]):</strong> Plasticidad y cohesión equilibradas. Evita situaciones extremas y es apta para construir.`;
+      } else {
+        box.className = 'w-full sm:w-1/2 p-3.5 rounded-xl bg-red-100 border border-red-400 text-red-950 text-xs font-medium';
+        box.innerHTML = `<strong>Ruptura Tardía (${val} mm &gt; 120 mm):</strong> Exceso de arcilla y plasticidad. Sufrirá fuertes fisuras por retracción al secarse; requiere añadir arena.`;
+      }
+    }
+
+    // 5. FILTRO DE LAS 12 TÉCNICAS CONSTRUCTIVAS (SECCIÓN 4)
+    function filterTechniques(state) {
+      const cards = document.querySelectorAll('.tech-card');
+      cards.forEach(card => {
+        if (state === 'all' || card.dataset.state === state) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // 6. BUSCADOR GLOBAL EN TIEMPO REAL
+    const searchInput = document.getElementById('globalSearchInput');
+    const clearBtn = document.getElementById('clearSearchBtn');
+    const searchBanner = document.getElementById('searchStatusBanner');
+    const searchSummary = document.getElementById('searchSummaryText');
+
+    searchInput.addEventListener('input', function() {
+      const query = this.value.trim().toLowerCase();
+      if (query.length > 0) {
+        clearBtn.classList.remove('hidden');
+        searchBanner.classList.remove('hidden');
+        applyGlobalSearch(query);
+      } else {
+        resetSearch();
+      }
+    });
+
+    clearBtn.addEventListener('click', resetSearch);
+
+    function applyGlobalSearch(query) {
+      // Mostrar todas las secciones temporalmente para ver coincidencias globales
+      const sections = ['sec1', 'sec2', 'sec3', 'sec4'];
+      const sectionNames = {
+        sec1: '1. Examen Interciclo',
+        sec2: '2. Historia y Ventajas',
+        sec3: '3. Propiedades y Ensayos',
+        sec4: '4. Preparación y Técnicas'
+      };
+      let totalMatches = 0;
+      let matchedSections = [];
+
+      sections.forEach(secId => {
+        const secEl = document.getElementById(secId);
+        const blocks = secEl.querySelectorAll('.searchable-block');
+        let secMatches = 0;
+
+        blocks.forEach(block => {
+          const text = block.textContent.toLowerCase();
+          if (text.includes(query)) {
+            block.classList.remove('hidden');
+            secMatches++;
+            totalMatches++;
+          } else {
+            block.classList.add('hidden');
+          }
+        });
+
+        if (secMatches > 0) {
+          secEl.classList.remove('hidden');
+          matchedSections.push(`${sectionNames[secId]} (${secMatches})`);
+        } else {
+          secEl.classList.add('hidden');
+        }
+      });
+
+      searchSummary.innerHTML = `<strong>${totalMatches}</strong> bloques encontrados para "<em>${query}</em>" en: ${matchedSections.join(' | ') || 'Ninguna sección'}`;
+    }
+
+    function resetSearch() {
+      searchInput.value = '';
+      clearBtn.classList.add('hidden');
+      searchBanner.classList.add('hidden');
+      document.querySelectorAll('.searchable-block').forEach(b => b.classList.remove('hidden'));
+      // Volver a la pestaña activa
+      const activeBtn = document.querySelector('.tab-active');
+      const activeId = activeBtn ? activeBtn.id.replace('btn-', '') : 'sec1';
+      switchTab(activeId);
+    }
+
+    // 7. MOTOR DE CUESTIONARIOS INTERACTIVOS POR PDF (PDF 1: 8 preg, PDF 2: 10 preg, PDF 3: 10 preg)
+    const pdfQuizzesData = {
+      pdf1: {
+        containerId: 'quiz-container-pdf1',
+        badge: 'AUTOEVALUACIÓN PDF 1 • HISTORIA, HITOS Y VENTAJAS',
+        title: 'Cuestionario de Comprobación: Historia y Ventajas de la Tierra',
+        subtitle: 'Pon a prueba lo aprendido en el PDF 1 (8 preguntas con retroalimentación técnica inmediata).',
+        questions: [
+          {
+            q: '¿Qué proporción aproximada de la población mundial vive actualmente en edificaciones construidas con tierra?',
+            options: [
+              'Aproximadamente un tercio (1/3) de la población mundial.',
+              'Menos del 5%, concentrado únicamente en zonas desérticas.',
+              'Más del 75% de la población urbana global.',
+              'Exactamente la mitad (50%) de los habitantes de Europa y Asia.'
+            ],
+            answer: 0,
+            explanation: 'Según el PDF 1 (Panorama Global), aproximadamente un tercio (1/3) de la población mundial habita en construcciones de tierra cruda.'
+          },
+          {
+            q: 'En el asentamiento neolítico de Jericó (6,000 a 10,000 años de antigüedad), ¿cuáles son los 4 pilares históricos que justificaron el uso de la tierra?',
+            options: [
+              'Impermeabilidad, transparencia, flexibilidad y rapidez.',
+              'Abundancia, Economía, Bioclimatismo y Armonía con el entorno.',
+              'Industrialización, ligereza, elasticidad y resistencia química.',
+              'Prefabricación, modulación metálica, cocción y aislamiento.'
+            ],
+            answer: 1,
+            explanation: 'Jericó demuestra los 4 pilares históricos de la tierra: Abundancia, Economía, Bioclimatismo y Armonía con el entorno.'
+          },
+          {
+            q: '¿Cuál es la diferencia constructiva entre la Fase 1 y la Fase 2 de la Gran Muralla China?',
+            options: [
+              'Fase 1 fue en adobe cocido y Fase 2 en madera y bambú.',
+              'Fase 1 fue en bloques de piedra volcánica y Fase 2 en superadobe.',
+              'Fase 1 fue construida con tierra apisonada (tapial) y Fase 2 (Dinastía Ming) fue revestida con piedra y ladrillo cocido.',
+              'Ambas fases fueron construidas exclusivamente con tierra vertida líquida.'
+            ],
+            answer: 2,
+            explanation: 'En la Fase 1 (dinastías tempranas) se levantó mediante tierra apisonada (tapial) con capas de grava/ramas, y en la Fase 2 (Dinastía Ming) se revistió con piedra y ladrillo cocido.'
+          },
+          {
+            q: '¿Qué ciudad histórica en tierra es conocida como "La Manhattan del Desierto" por sus edificios de casi 30 metros de altura (7-8 pisos) construidos desde el siglo XVI?',
+            options: [
+              'Marrakech (Marruecos)',
+              'Chan Chan (Perú)',
+              'Shibam (Yemen)',
+              'Yazd (Irán)'
+            ],
+            answer: 2,
+            explanation: 'Shibam (Yemen, siglo XVI) es llamada "La Manhattan del Desierto" y representa el hito de verticalidad con rascacielos de barro de casi 30 metros (contrastando con la horizontalidad de Marrakech, limitada a 3 pisos).'
+          },
+          {
+            q: '¿Quién es considerado el padre de la arquitectura moderna en tierra tras construir en 1786 la 1ra casa incombustible en pisé de terre, premiada por la Academy of Picardy?',
+            options: [
+              'Hassan Fathy',
+              'François Cointeraux',
+              'Le Corbusier',
+              'Nader Khalili'
+            ],
+            answer: 1,
+            explanation: 'François Cointeraux (n. 1740) investigó científicamente el pisé de terre (tapial), construyó en 1786 la primera casa incombustible premiada por la Academy of Picardy y proyectó edificios de hasta 4 pisos.'
+          },
+          {
+            q: '¿Qué arquitecto diseñó el poblado de Nueva Gourna (1948) rescatando bóvedas nubias de adobe y escribió "Arquitectura para los pobres" (1969)?',
+            options: [
+              'Hassan Fathy',
+              'François Cointeraux',
+              'Le Corbusier',
+              'Walter Gropius'
+            ],
+            answer: 0,
+            explanation: 'El arquitecto egipcio Hassan Fathy proyectó Nueva Gourna en 1948 empleando técnicas vernáculas de adobe y ventilación pasiva, y publicó "Arquitectura para los pobres" en 1969.'
+          },
+          {
+            q: 'De acuerdo con la matriz de emisiones de CO₂ por m³ del PDF 1, ¿cuánto emite el tapial sin estabilizar en comparación con el hormigón prefabricado?',
+            options: [
+              'Tapial: 74 kg CO₂/m³ vs. Hormigón prefabricado: 301 kg CO₂/m³.',
+              'Tapial: 9.7 kg CO₂/m³ vs. Hormigón prefabricado: 455 kg CO₂/m³.',
+              'Tapial: 320 kg CO₂/m³ vs. Hormigón prefabricado: 455 kg CO₂/m³.',
+              'Ambos emiten exactamente la misma cantidad de CO₂ por metro cúbico.'
+            ],
+            answer: 1,
+            explanation: 'El tapial sin estabilizar emite apenas 9.7 kg CO₂/m³ (y el adobe 74 kg CO₂/m³), frente a los 301 kg del ladrillo cocido, 320 kg del hormigón in situ y 455 kg CO₂/m³ del hormigón prefabricado.'
+          },
+          {
+            q: '¿Cuáles son las dos principales limitaciones estructurales y constructivas de la tierra cruda identificadas en el PDF 1?',
+            options: [
+              'Es altamente inflamable y emite gases tóxicos al calentarse.',
+              'Carece de inercia térmica y es un mal aislante acústico.',
+              'Alta vulnerabilidad sísmica por baja resistencia a tracción y su ejecución no es rápida.',
+              'No puede reciclarse ni utilizarse en restauración patrimonial.'
+            ],
+            answer: 2,
+            explanation: 'Aunque posee buena resistencia a compresión y al fuego, sus dos limitaciones clave son su baja resistencia a tracción (vulnerabilidad sísmica si no se refuerza) y que su ejecución no es rápida.'
+          }
+        ]
+      },
+      pdf2: {
+        containerId: 'quiz-container-pdf2',
+        badge: 'AUTOEVALUACIÓN PDF 2 • PROPIEDADES, GRANULOMETRÍA Y ENSAYOS',
+        title: 'Cuestionario de Comprobación: Características y Propiedades de la Tierra',
+        subtitle: 'Verifica tu dominio técnico sobre horizontes, granulometría, Atterberg, ensayos de campo y resistencias (10 preguntas).',
+        questions: [
+          {
+            q: '¿Qué horizonte del perfil de suelo es el más adecuado para la construcción en tierra en climas húmedos o templados y por qué?',
+            options: [
+              'Horizonte A, porque su alto contenido de humus y raíces mejora la cohesión.',
+              'Horizonte B (subsuelo iluvial), porque concentra arcillas y limos y está libre de materia orgánica.',
+              'Horizonte C, porque está compuesto únicamente por roca madre sin alterar.',
+              'Cualquier horizonte superficial sin necesidad de retirar la capa vegetal.'
+            ],
+            answer: 1,
+            explanation: 'El Horizonte B (subsuelo) es ideal porque acumula arcillas y limos por iluviación y carece de materia orgánica (la cual se pudre en el Horizonte A y destruye la cohesión).'
+          },
+          {
+            q: '¿Cuáles son las tres (3) características fundamentales que definen el comportamiento de un suelo para construcción en tierra?',
+            options: [
+              'Porosidad, permeabilidad y vitrificación.',
+              'Plasticidad, cohesión y compactación.',
+              'Tracción, elasticidad y conductividad eléctrica.',
+              'Alcalinidad, salinidad y oxidación.'
+            ],
+            answer: 1,
+            explanation: 'Las 3 características fundamentales del suelo son: Plasticidad (deformarse sin agrietarse), Cohesión (atracción ejercida por la arcilla y el agua) y Compactación (reducción de vacíos y aumento de densidad).'
+          },
+          {
+            q: '¿Cuál es el rango orientativo ideal de proporciones granulométricas para una tierra apta para construcción?',
+            options: [
+              'Grava: 40-65%, Arena: 15-20%, Limos: 0-15%, Arcilla: 18-35%.',
+              'Grava: 0-15%, Arena: 40-65%, Limos: 18-35%, Arcilla: 15-20%.',
+              'Grava: 20-30%, Arena: 20-30%, Limos: 10-15%, Arcilla: 40-50%.',
+              'Grava: 0%, Arena: 10%, Limos: 10%, Arcilla: 80%.'
+            ],
+            answer: 1,
+            explanation: 'Las proporciones ideales orientativas son: Grava (0-15%), Arena (40-65%), Limos (18-35%) y Arcilla (15-20%).'
+          },
+          {
+            q: 'En la clasificación granulométrica ASTM / USCS, ¿qué aberturas de tamiz delimitan a la fracción Arena?',
+            options: [
+              'Entre el Tamiz 3" (76.2 mm) y el Tamiz N°4 (4.75 mm).',
+              'Entre el Tamiz N°4 (4.75 mm) y el Tamiz N°200 (0.075 mm).',
+              'Partículas menores a 0.002 mm separadas por tamizado.',
+              'Entre el Tamiz N°40 (0.425 mm) y el Tamiz N°200 (0.075 mm).'
+            ],
+            answer: 1,
+            explanation: 'En ASTM/USCS, la arena comprende las partículas entre 0.075 mm (Tamiz N°200) y 4.75 mm (Tamiz N°4). Los finos (<0.075 mm: limo y arcilla) se separan mediante ensayo de sedimentación.'
+          },
+          {
+            q: 'Sobre qué fracción del suelo se realizan los ensayos de Límites de Atterberg (Norma ASTM D4318) y cómo se calcula el Índice de Plasticidad (IP)?',
+            options: [
+              'Sobre la fracción que pasa el Tamiz N°40 (0.425 mm), y se calcula como IP = LL - LP.',
+              'Sobre la fracción retenida en el Tamiz N°4 (4.75 mm), y se calcula como IP = LP - LR.',
+              'Sobre todo el suelo incluyendo gravas, y se calcula como IP = LL + LP.',
+              'Sobre partículas menores a 0.002 mm, y se calcula como IP = LL / LP.'
+            ],
+            answer: 0,
+            explanation: 'Los Límites de Atterberg (ASTM D4318) se ejecutan en el material que pasa el Tamiz N°40 (0.425 mm). El Índice de Plasticidad es la diferencia entre el Límite Líquido y el Límite Plástico (IP = LL - LP).'
+          },
+          {
+            q: 'En el ensayo del Aparato de Casagrande para hallar el Límite Líquido (LL), ¿cuántos golpes deben cerrar la ranura estándar en una longitud de 13 mm (½ pulgada)?',
+            options: [
+              '10 golpes',
+              '25 golpes',
+              '50 golpes',
+              '100 golpes'
+            ],
+            answer: 1,
+            explanation: 'El Límite Líquido (LL) se define como el contenido de humedad al cual la ranura estándar se cierra a lo largo de 13 mm tras aplicar exactamente 25 golpes en la copa de Casagrande.'
+          },
+          {
+            q: 'En el ensayo de campo de Caída de la Bola (bola de 3 cm dejada caer desde 1 metro), ¿qué indica que la bola quede muy esparcida o desintegrada al impactar?',
+            options: [
+              'Que el suelo tiene exceso de arcilla expansiva.',
+              'Que el suelo es demasiado arenoso y posee bajo contenido de arcilla (baja cohesión).',
+              'Que el suelo tiene un alto porcentaje de materia orgánica.',
+              'Que el suelo es ideal para construir bóvedas sin aditivos.'
+            ],
+            answer: 1,
+            explanation: 'Si la bola de 3 cm caída desde 1 m se esparce o desintegra mucho, evidencia baja cohesión por exceso de arena y falta de arcilla.'
+          },
+          {
+            q: 'En el ensayo de campo del Rollo (cordón de 200 mm × 25 mm deslizado sobre una mesa), ¿cuál es el rango óptimo de longitud de ruptura?',
+            options: [
+              'Entre 20 mm y 50 mm.',
+              'Entre 80 mm y 120 mm.',
+              'Entre 140 mm y 180 mm.',
+              'Superior a 190 mm sin romperse.'
+            ],
+            answer: 1,
+            explanation: 'Una ruptura entre 80 mm y 120 mm indica equilibrio ideal entre cohesión y plasticidad. Menos de 80 mm es muy arenosa y más de 120 mm es excesivamente arcillosa.'
+          },
+          {
+            q: '¿En qué consiste el Ensayo de Presencia de Arcilla (4 bolitas) para aprobar un suelo en obra?',
+            options: [
+              'Hacer 4 bolitas, sumergirlas en agua 1 hora y medir su turbidez.',
+              'Hacer 4 bolitas, secarlas 48 horas y presionarlas entre pulgar e índice; si ninguna se rompe, el suelo es apto.',
+              'Hacer 4 bolitas, hornearlas a 100 °C y pesarlas en balanza digital.',
+              'Hacer 4 bolitas y lanzarlas contra un muro vertical desde 2 metros.'
+            ],
+            answer: 1,
+            explanation: 'Tras secar las 4 bolitas durante 48 horas, se presionan fuertemente entre pulgar e índice; si ninguna se rompe, existe suficiente arcilla cohesiva y el suelo es apto.'
+          },
+          {
+            q: 'De acuerdo con la tabla comparativa del PDF 2, ¿qué sistema alcanza la mayor densidad aparente (1,900–2,200 kg/m³) y resistencia a compresión (3.0–4.0 N/mm²) sin estabilizantes químicos?',
+            options: [
+              'Adobe tradicional (1,200–1,500 kg/m³; 0.53–1.72 N/mm²).',
+              'COB (1,615 kg/m³; 1.0 N/mm²).',
+              'Tapial / tierra apisonada (1,900–2,200 kg/m³; 3.0–4.0 N/mm²).',
+              'Bloque tierra-paja ligero (872 kg/m³; 0.3 N/mm²).'
+            ],
+            answer: 2,
+            explanation: 'El Tapial logra densidades de 1,900–2,200 kg/m³ y resistencias de 3.0–4.0 N/mm² gracias a la compactación mecánica en capas (superado solo por el BTC estabilizado Bioterre con 10.8 N/mm²).'
+          }
+        ]
+      },
+      pdf3: {
+        containerId: 'quiz-container-pdf3',
+        badge: 'AUTOEVALUACIÓN PDF 3 • PREPARACIÓN, ESTABILIZACIÓN Y 12 TÉCNICAS',
+        title: 'Cuestionario de Comprobación: Preparación y Técnicas Constructivas',
+        subtitle: 'Evalúa tus conocimientos sobre curado del barro, aditivos, Tabla 4.2 de paja y la Rueda de las 12 Técnicas (10 preguntas).',
+        questions: [
+          {
+            q: 'En los 5 pasos de preparación del material base, ¿en qué consiste el Paso 5 (Curado del barro) y cuál es su finalidad?',
+            options: [
+              'Hornear el barro a 600 °C durante 12 horas para vitrificar la arcilla.',
+              'Dejar reposar el barro amasado de 12 a 48 horas envuelto en plástico a la sombra para que el agua penetre entre láminas de arcilla y aumente la cohesión.',
+              'Secar la mezcla al sol directo durante 7 días antes de añadir agua.',
+              'Tamizar el barro seco por malla de gallinero para quitar piedras.'
+            ],
+            answer: 1,
+            explanation: 'El Paso 5 (Curado) consiste en dejar reposar la mezcla de 12 a 48 horas cubierta con plástico a la sombra, logrando hidratación homogénea de las láminas de arcilla e incrementando notablemente la cohesión.'
+          },
+          {
+            q: 'Para estabilizar químicamente un suelo (mínimo 5% de aditivo), ¿cuándo se recomienda usar Cal y cuándo Cemento Portland?',
+            options: [
+              'Cal para tierras pobres en arcilla (arenosas) y Cemento para tierras muy arcillosas.',
+              'Cal para tierras ricas en arcilla y Cemento Portland para tierras pobres en arcilla (arenosas).',
+              'Ambos deben usarse siempre juntos en proporción del 25% cada uno.',
+              'Ninguno de los dos funciona en suelos naturales.'
+            ],
+            answer: 1,
+            explanation: 'La cal (≥ 5%) reacciona químicamente con los minerales arcillosos (ideal para tierras arcillosas), mientras que el cemento Portland (≥ 5%) aglomera partículas granulares (ideal para tierras arenosas/pobres en arcilla).'
+          },
+          {
+            q: '¿Qué rango de resistencia a compresión exige la Norma Alemana DIN 18954 para elementos portantes de tierra?',
+            options: [
+              '5 a 10 kg/cm² (0.5 a 1.0 MPa).',
+              '30 a 50 kg/cm² (3.0 a 5.0 MPa).',
+              '150 a 210 kg/cm² (15 a 21 MPa).',
+              'Inferior a 1.7 kg/cm².'
+            ],
+            answer: 1,
+            explanation: 'Mientras la tierra cruda general oscila entre 10–50 kg/cm², la Norma Alemana DIN 18954 exige 30–50 kg/cm² (3–5 MPa) para elementos estructurales portantes.'
+          },
+          {
+            q: 'Según la Tabla 4.2 del PDF 3, ¿qué ocurre con la densidad y la resistencia a compresión cuando se incrementa el porcentaje de paja del 0% al 8%?',
+            options: [
+              'La densidad baja de 1,882 a 872 kg/m³ y la resistencia a compresión cae de 2.2 a 0.3 N/mm².',
+              'La densidad sube de 872 a 1,882 kg/m³ y la resistencia sube de 0.3 a 2.2 N/mm².',
+              'La densidad disminuye, pero la resistencia a compresión aumenta al doble.',
+              'Ni la densidad ni la resistencia sufren alteración alguna.'
+            ],
+            answer: 0,
+            explanation: 'Con 0% paja: densidad = 1,882 kg/m³ y resistencia = 2.2 N/mm². Con 8% paja: densidad = 872 kg/m³ y resistencia = 0.3 N/mm². La paja mejora el aislamiento y controla fisuras, pero reduce la resistencia a compresión.'
+          },
+          {
+            q: '¿Cuál es el uso estructural permitido para los Bloques Tierra-Paja fabricados con barbotina líquida y alta proporción de paja?',
+            options: [
+              'Muros de carga de hasta 3 pisos sin estructura auxiliar.',
+              'Cimentaciones y sobrecimientos enterrados en zonas húmedas.',
+              'No admiten carga estructural; se usan como tabiques de relleno aislantes dentro de una estructura portante de madera.',
+              'Vigas y dinteles sometidos a flexión pura.'
+            ],
+            answer: 2,
+            explanation: 'Los bloques tierra-paja tienen baja densidad y baja resistencia mecánica, por lo que NO admiten carga y requieren siempre una estructura independiente de madera.'
+          },
+          {
+            q: 'En la Rueda de las 12 Técnicas Constructivas, ¿qué técnicas pertenecen al Estado Sólido / Seco (Técnicas 1 a 4)?',
+            options: [
+              'Compactar (Tapial y BTC).',
+              'Moldear, Amontonar, Modular (Adobe), Extruir y Dar forma (Quincha).',
+              'Excavar, Cubrir (techos verdes), Llenar (Superadobe/sacos) y Cortar (bloques lateríticos/césped).',
+              'Vertir y Aplicar (revoques/pinturas).'
+            ],
+            answer: 2,
+            explanation: 'Las 4 técnicas en estado Sólido/Seco son: 1. Excavar, 2. Cubrir, 3. Llenar (Superadobe/Cal-Earth) y 4. Cortar.'
+          },
+          {
+            q: '¿En qué estado de humedad se trabajan el Tapial (Tapia) y el Bloque de Tierra Comprimida (BTC) dentro de la Técnica 5 (Compactar)?',
+            options: [
+              'Estado Sólido / Seco (0% agua).',
+              'Estado Húmedo (tierra ligeramente húmeda compactada en encofrado o prensa).',
+              'Estado Plástico (25-30% agua).',
+              'Estado Líquido (barbotina vertida).'
+            ],
+            answer: 1,
+            explanation: 'La Técnica 5 (Compactar: Tapial y BTC) corresponde exclusivamente al Estado Húmedo, densificando tierra ligeramente húmeda mediante pisón o prensa.'
+          },
+          {
+            q: '¿Cuál es la diferencia técnica fundamental entre el Adobe (Técnica 8: Modular) y el BTC (Técnica 5: Compactar)?',
+            options: [
+              'El adobe se moldea en estado plástico sin compactación y se seca al aire; el BTC se prensa en estado húmedo mediante prensa manual o mecánica.',
+              'El adobe se cuece en horno y el BTC se seca al sol.',
+              'El adobe lleva alambre de púas y el BTC se vierte líquido.',
+              'No existe diferencia; ambos se fabrican en estado líquido.'
+            ],
+            answer: 0,
+            explanation: 'El Adobe se moldea en estado plástico (sin prensado) y seca al aire, mientras que el BTC se fabrica compactando tierra húmeda a alta presión en prensa (ej. CINVA-Ram).'
+          },
+          {
+            q: '¿Qué técnica constructiva en estado plástico consiste en amontonar directamente bolas o panes de tierra moldeados a mano sin utilizar mortero de junta?',
+            options: [
+              'Técnica 9: Extruir',
+              'Técnica 7: Amontonar (Bolas de tierra / variante pobre del adobe)',
+              'Técnica 3: Llenar (Superadobe)',
+              'Técnica 11: Vertir'
+            ],
+            answer: 1,
+            explanation: 'La Técnica 7 (Amontonar) consiste en elaborar bolas o panes de tierra plástica a mano y apilarlos directamente sin mortero (pregunta 7c del examen).'
+          },
+          {
+            q: '¿Qué técnicas pertenecen al Estado Líquido en la Rueda de las 12 Técnicas Constructivas?',
+            options: [
+              'Técnica 11 (Vertir: tierra vertida en encofrado / tierra-paja) y Técnica 12 (Aplicar: revoques y pinturas de tierra).',
+              'Técnica 8 (Modular: adobe) y Técnica 10 (Dar forma: bahareque).',
+              'Técnica 4 (Cortar) y Técnica 5 (Compactar).',
+              'Técnica 1 (Excavar) y Técnica 6 (Moldear).'
+            ],
+            answer: 0,
+            explanation: 'En Estado Líquido se encuentran la Técnica 11 (Vertir, análoga al hormigón vertido en encofrado) y la Técnica 12 (Aplicar revoques, enlucidos y pinturas de tierra).'
+          }
+        ]
+      }
+    };
+
+    const quizStates = {
+      pdf1: { answered: {}, score: 0, order: [] },
+      pdf2: { answered: {}, score: 0, order: [] },
+      pdf3: { answered: {}, score: 0, order: [] }
+    };
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initPdfQuiz(pdfKey, shuffle = false) {
+      const data = pdfQuizzesData[pdfKey];
+      const total = data.questions.length;
+      const indices = Array.from({ length: total }, (_, i) => i);
+      quizStates[pdfKey] = {
+        answered: {},
+        score: 0,
+        order: shuffle ? shuffleArray(indices) : indices
+      };
+      renderPdfQuiz(pdfKey);
+    }
+
+    function renderPdfQuiz(pdfKey) {
+      const data = pdfQuizzesData[pdfKey];
+      const state = quizStates[pdfKey];
+      const container = document.getElementById(data.containerId);
+      if (!container) return;
+
+      const total = data.questions.length;
+      const answeredCount = Object.keys(state.answered).length;
+      const letters = ['a', 'b', 'c', 'd'];
+
+      let html = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-6 border-b border-white/15">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-ochre-500 text-earth-950 mb-2">${data.badge}</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold font-serif text-white">${data.title}</h3>
+            <p class="text-xs sm:text-sm text-earth-200 mt-1">${data.subtitle}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div class="bg-white/10 border border-white/20 rounded-xl px-4 py-2 text-center min-w-[125px]">
+              <div class="text-[11px] uppercase tracking-wider text-ochre-300 font-bold">Puntaje en Vivo</div>
+              <div class="text-xl sm:text-2xl font-black text-white">${state.score} <span class="text-sm font-normal text-earth-300">/ ${total}</span></div>
+              <div class="text-[11px] text-earth-300">${answeredCount} de ${total} respondidas</div>
+            </div>
+            <button onclick="initPdfQuiz('${pdfKey}', true)" class="min-h-[46px] px-4 py-2.5 rounded-xl bg-ochre-500 hover:bg-ochre-400 text-earth-950 font-extrabold text-xs sm:text-sm transition flex items-center gap-2 shadow-md">
+              <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+              <span>Reiniciar Cuestionario</span>
+            </button>
+          </div>
+        </div>
+        <div class="space-y-5">
+      `;
+
+      state.order.forEach((origIdx, displayIdx) => {
+        const item = data.questions[origIdx];
+        const userChoice = state.answered[origIdx];
+        const isAnswered = userChoice !== undefined;
+        const isCorrect = isAnswered && userChoice === item.answer;
+
+        html += `
+          <div class="searchable-block bg-white/5 border ${isAnswered ? (isCorrect ? 'border-emerald-400/70' : 'border-red-400/70') : 'border-white/15'} rounded-2xl p-4 sm:p-5">
+            <div class="flex items-start gap-2.5 mb-3">
+              <span class="bg-terracotta-600 text-white font-bold text-xs px-2.5 py-1 rounded-lg shrink-0 mt-0.5">P${displayIdx + 1}</span>
+              <h4 class="font-bold text-sm sm:text-base text-white leading-snug">${item.q}</h4>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+        `;
+
+        item.options.forEach((optText, optIdx) => {
+          let btnClasses = 'bg-white/10 hover:bg-white/20 border-white/15 text-earth-100';
+          let iconTag = '';
+
+          if (isAnswered) {
+            if (optIdx === item.answer) {
+              btnClasses = 'bg-emerald-600/90 border-emerald-300 text-white font-semibold ring-2 ring-emerald-400';
+              iconTag = '<span class="block text-[11px] font-bold text-emerald-100 mt-1">✓ Respuesta Correcta</span>';
+            } else if (optIdx === userChoice) {
+              btnClasses = 'bg-red-600/85 border-red-300 text-white ring-2 ring-red-400';
+              iconTag = '<span class="block text-[11px] font-bold text-red-100 mt-1">✕ Tu selección</span>';
+            } else {
+              btnClasses = 'bg-white/5 border-white/10 text-earth-400 opacity-75';
+            }
+          }
+
+          html += `
+            <button type="button" ${isAnswered ? 'disabled' : `onclick="answerPdfQuestion('${pdfKey}', ${origIdx}, ${optIdx})"`}
+              class="w-full min-h-[48px] text-left p-3.5 rounded-xl border text-xs sm:text-sm transition flex items-start gap-2.5 ${btnClasses}">
+              <span class="font-extrabold uppercase shrink-0">${letters[optIdx]}.</span>
+              <span class="flex-1">${optText}${iconTag}</span>
+            </button>
+          `;
+        });
+
+        html += `</div>`;
+
+        if (isAnswered) {
+          html += `
+            <div class="mt-3 p-3.5 rounded-xl ${isCorrect ? 'bg-emerald-950/80 border border-emerald-500/50 text-emerald-100' : 'bg-red-950/80 border border-red-500/50 text-red-100'} text-xs sm:text-sm">
+              <strong>${isCorrect ? '¡Correcto!' : 'Incorrecto.'} Sustento técnico:</strong> ${item.explanation}
+            </div>
+          `;
+        }
+
+        html += `</div>`;
+      });
+
+      if (answeredCount === total) {
+        const pct = Math.round((state.score / total) * 100);
+        html += `
+          <div class="mt-6 p-5 rounded-2xl bg-ochre-500 text-earth-950 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-wider">¡Cuestionario Completado!</div>
+              <div class="text-lg sm:text-xl font-black mt-0.5">Resultado Final: ${state.score} de ${total} aciertos (${pct}%)</div>
+              <p class="text-xs sm:text-sm font-medium mt-1">${pct >= 80 ? '¡Excelente dominio del tema! Estás listo para el examen.' : 'Revisa las explicaciones marcadas en rojo y vuelve a intentarlo.'}</p>
+            </div>
+            <button onclick="initPdfQuiz('${pdfKey}', true)" class="w-full sm:w-auto min-h-[46px] px-5 py-2.5 rounded-xl bg-earth-950 text-white font-bold text-sm hover:bg-earth-800 transition">
+              Repetir con preguntas mezcladas
+            </button>
+          </div>
+        `;
+      }
+
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    function answerPdfQuestion(pdfKey, origIdx, selectedOptIdx) {
+      const state = quizStates[pdfKey];
+      if (state.answered[origIdx] !== undefined) return;
+      state.answered[origIdx] = selectedOptIdx;
+      if (selectedOptIdx === pdfQuizzesData[pdfKey].questions[origIdx].answer) {
+        state.score++;
+      }
+      renderPdfQuiz(pdfKey);
+    }
+
+    // Inicializar simuladores y cuestionarios al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSoilSimulator();
+      updateRolloSim();
+      initPdfQuiz('pdf1', false);
+      initPdfQuiz('pdf2', false);
+      initPdfQuiz('pdf3', false);
+    });
+  </script>
+</body>
+</html>
